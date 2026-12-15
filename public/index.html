@@ -259,7 +259,7 @@ function watch(){
   const st=Object.fromEntries(P.map(p=>[p.id,p.status]));
   const r=G.filter(g=>(g.claim||g.negative)&&(g.found||g.date||"")>=lim&&(st[g.problem]!=="solved"||g.negative)).sort((a,b)=>b.score-a.score).slice(0,20);
   $("watchfeed").innerHTML=r.length?r.map(sigRow).join(""):`<p class="empty">No new claims in the last two weeks.</p>`;
-  const h=meta?.sources;$("health").innerHTML=h?`<span>Sources in the last run:</span>`+Object.entries(h).map(([k,v])=>`<span>${esc(k)} ${v.failed?`${v.ok}/${v.ok+v.failed}`:"✓"}</span>`).join(""):"";
+  const h=meta?.sources;$("health").innerHTML=h?`<span>Sources in the last run:</span>`+Object.entries(h).map(([k,v])=>`<span>${esc(k)} ${v.off?"off":v.failed?`${v.ok}/${v.ok+v.failed}`:"✓"}</span>`).join(""):"";
 }
 const pname=id=>P.find(p=>p.id===id)?.title||id;
 function feed(){

@@ -52,6 +52,10 @@ CLAIM = re.compile(
     r"crack(?:ed|s)|settl(?:ed|es)|refut(?:ed|es)|verif(?:ied|ies)|certif(?:ied|ies)|replicat(?:ed|es)|"
     r"fda approv(?:al|ed|es)|approv(?:ed|al) by|breakthrough|first ever|retract(?:ed|ion)|withdraw[ns]?|"
     r"flaw(?:ed)?|error found|debunk(?:ed)?)\b", re.I)
+STRONG = re.compile(
+    r"\b(solv(?:ed|es)|proof of|prov(?:ed|en|es) (?:the|that)|a proof|disprov\w*|counter-?example to|"
+    r"resolv(?:ed|es) the|settl(?:ed|es) the|crack(?:ed|s)|fda approv\w*|approv(?:ed|al) (?:of|for|by)|"
+    r"first ai[- ](?:discovered|designed) drug approved|retract\w*|refut\w*|flaw\w*|withdraw\w*|debunk\w*)\b", re.I)
 NEGATIVE = re.compile(r"\b(retract(?:ed|ion)|withdraw[ns]?|flaw(?:ed)?|error found|debunk(?:ed)?|refut(?:ed|es)|"
                       r"fails? to replicate|not (?:a )?(?:valid )?proof|hoax)\b", re.I)
 AI_WORDS = re.compile(r"\b(ai|artificial intelligence|machine learning|deep learning|neural|language model|llm|"
@@ -78,7 +82,8 @@ def load(path, default):
 
 
 def clean(s, n=400):
-    s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
+    s = re.sub(r"(?is)<(script|style|noscript|svg|template)\b.*?</\1>", " ", s or "")
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s))
     return " ".join(s.split())[:n]
 
 
@@ -242,7 +247,7 @@ def src_mastodon(pid, cfg, q):
 def src_x(pid, cfg, q):
     token = os.environ.get("X_BEARER_TOKEN")
     if not token:
-        return []
+        return None
     query = "(" + " OR ".join(f'"{t}"' for t in cfg["terms"][:3]) + ") -is:retweet lang:en"
     url = "https://api.x.com/2/tweets/search/recent?" + urllib.parse.urlencode(
         {"query": query, "max_results": 50, "start_time": SINCE.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -258,13 +263,13 @@ def src_x(pid, cfg, q):
 
 def src_github(pid, cfg, q):
     if not GH_TOKEN:
-        return []
+        return None
     out = []
     for term in cfg["terms"][:2]:
         url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode(
             {"q": f'"{term}" created:>={SINCE.date().isoformat()}', "sort": "stars", "per_page": 10})
         for r in get_json(url, {"Authorization": f"Bearer {GH_TOKEN}", "Accept": "application/vnd.github+json"}).get("items", []):
-            if r.get("full_name", "").lower() == GH_REPO.lower():
+            if r.get("full_name", "").lower() == GH_REPO.lower() or (r.get("stargazers_count") or 0) < 5:
                 continue
             out.append(dict(kind="code", source="GitHub", title=f"{r['full_name']}: {clean(r.get('description'), 250)}",
                             text="", url=r["html_url"], date=r.get("created_at", "")[:10],
@@ -299,9 +304,17 @@ def src_wikipedia(pid, cfg, q, state):
     return out
 
 
+_page_cache = {}
+
+
 def src_authority(pid, cfg, q, state):
     out = []
     for url in cfg.get("authority", []):
+        if url in _page_cache:
+            if _page_cache[url]:
+                out.append(dict(_page_cache[url]))
+            continue
+        _page_cache[url] = None
         text = clean(get(url), 200000)
         text = re.sub(r"\b\d{1,2}:\d{2}\b|©.*$", "", text)  # drop clocks and footers that change on every load
         digest = hashlib.sha256(text.encode()).hexdigest()
@@ -310,8 +323,10 @@ def src_authority(pid, cfg, q, state):
         if old and old["hash"] != digest:
             before, after = set(old.get("sentences", [])), re.split(r"(?<=[.!?])\s+", text)
             added = [s for s in after if s not in before and len(s) > 30][:5]
-            out.append(dict(kind="authority", source=domain(url), title=f"Authority page changed: {domain(url)}",
-                            text=" … ".join(added)[:600], url=url, date=TODAY, page_change=True))
+            if added:
+                _page_cache[url] = dict(kind="authority", source=domain(url), title=f"Authority page changed: {domain(url)}",
+                                        text=" … ".join(added)[:600], url=url, date=TODAY, page_change=True)
+                out.append(dict(_page_cache[url]))
         state[key] = {"hash": digest, "sentences": re.split(r"(?<=[.!?])\s+", text)[:400]}
     return out
 
@@ -324,9 +339,15 @@ STATEFUL = [("Wikipedia", src_wikipedia), ("Authority", src_authority)]
 
 # ---------------------------------------------------------------- scoring
 def score(sig, cfg, status):
-    blob = f"{sig['title']} {sig.get('text', '')}"
-    claim = bool(CLAIM.search(blob)) or sig.get("page_change", False)
-    neg = bool(NEGATIVE.search(blob))
+    # A claim must be in the headline/title (abstracts use "verified", "resolves" loosely)
+    # and the item must actually name the problem.
+    title, blob = sig["title"], f"{sig['title']} {sig.get('text', '')}"
+    names_it = mentions(blob, cfg["terms"])
+    if sig.get("page_change"):
+        claim = bool(STRONG.search(sig.get("text", "")))
+    else:
+        claim = names_it and bool(STRONG.search(title))
+    neg = names_it and bool(NEGATIVE.search(title))
     w = WEIGHT.get(sig["kind"], 1.0)
     if sig["kind"] == "social":
         w *= 1 + min(sig.get("engagement", 0), 2000) / 500        # viral posts count a little more
@@ -435,7 +456,7 @@ def main():
     seen = {s["url"] for s in old_signals}
     seen_papers = {re.sub(r"[^a-z0-9]", "", (p.get("url") or "").lower()) for p in papers}
     seen_titles = {re.sub(r"[^a-z0-9]", "", (p.get("title") or "").lower()) for p in papers}
-    health = {name: [0, 0] for name, _ in SOURCES + STATEFUL}   # ok, failed
+    health = {name: [0, 0, 0] for name, _ in SOURCES + STATEFUL}   # ok, failed, off
     new_signals, new_papers, reviews = [], [], []
 
     for prob in problems:
@@ -447,6 +468,9 @@ def main():
         for name, fn in SOURCES + STATEFUL:
             try:
                 items = fn(pid, cfg, queries.get(pid), state) if (name, fn) in STATEFUL else fn(pid, cfg, queries.get(pid))
+                if items is None:
+                    health[name][2] += 1
+                    continue
                 health[name][0] += 1
                 found += items
             except Exception as e:
@@ -494,7 +518,7 @@ def main():
     meta = load(DATA / "meta.json", {})
     meta.update(lastRun=TODAY, ranAt=NOW.isoformat(timespec="seconds"),
                 summary=f"{len(new_signals)} new signals, {len(new_papers)} papers, {len(reviews)} reviews opened",
-                sources={k: {"ok": v[0], "failed": v[1]} for k, v in health.items()}, reviews=reviews)
+                sources={k: {"ok": v[0], "failed": v[1], "off": v[2] > 0 and v[0] == 0} for k, v in health.items()}, reviews=reviews)
     (DATA / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     log(meta["summary"])
     log("source health: " + ", ".join(f"{k} {v[0]}/{v[0] + v[1]}" for k, v in health.items()))
