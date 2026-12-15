@@ -445,6 +445,20 @@ def open_review(problem, sigs, total, outlets, ai):
         log(f"opened review issue #{i['number']} for {problem['id']}")
 
 
+def write_top(signals):
+    """Small file the site loads: recent claims plus the top few items per problem."""
+    recent = (NOW - timedelta(days=30)).date().isoformat()
+    keep, per = [], {}
+    for g in sorted(signals, key=lambda g: (g.get("claim") or g.get("negative"), g.get("score", 0)), reverse=True):
+        if (g.get("found") or g.get("date") or "") < recent:
+            continue
+        n = per.get(g["problem"], 0)
+        if g.get("claim") or g.get("negative") or n < 6:
+            per[g["problem"]] = n + 1
+            keep.append({k: g.get(k) for k in ("problem", "kind", "source", "title", "url", "date", "found", "claim", "negative", "score")})
+    (DATA / "signals-top.json").write_text(json.dumps(keep[:400], ensure_ascii=False, separators=(",", ":")))
+
+
 # ---------------------------------------------------------------- main
 def main():
     problems = load(DATA / "problems.json", [])
@@ -512,7 +526,8 @@ def main():
     signals.sort(key=lambda s: (s.get("found", ""), s.get("score", 0)), reverse=True)
     for s in signals:
         s.pop("authors", None)
-    (DATA / "signals.json").write_text(json.dumps(signals[:3000], ensure_ascii=False, indent=0))
+    (DATA / "signals.json").write_text(json.dumps(signals[:3000], ensure_ascii=False, separators=(",", ":")))
+    write_top(signals)
     (DATA / "papers.json").write_text(json.dumps(papers + new_papers, ensure_ascii=False, indent=1))
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False))
     meta = load(DATA / "meta.json", {})
