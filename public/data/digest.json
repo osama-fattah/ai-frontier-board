@@ -67,18 +67,18 @@
    "count": 3
   },
   {
-   "problem": "Mapping every connection in a brain",
-   "id": "connectome",
-   "count": 2
-  },
-  {
    "problem": "AI that fixes real software issues on its own",
    "id": "software-engineering",
    "count": 2
   },
   {
-   "problem": "General-purpose household robots",
-   "id": "home-robots",
+   "problem": "Mapping every connection in a brain",
+   "id": "connectome",
+   "count": 2
+  },
+  {
+   "problem": "Global weather forecasts better than physics models",
+   "id": "weather-forecast",
    "count": 1
   },
   {
