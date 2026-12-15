@@ -5,7 +5,7 @@ can subscribe in a feed reader or an RSS-to-email service) and, if
 BUTTONDOWN_API_KEY is set, emails the digest to subscribers through Buttondown.
 Standard library only.
 """
-import html, json, os, urllib.request
+import html, json, os, urllib.error, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -100,9 +100,15 @@ def main():
         req = urllib.request.Request("https://api.buttondown.com/v1/emails", method="POST",
                                      data=json.dumps({"subject": f"AI Frontier Board: {digest['headline']}", "body": body,
                                                       "status": "about_to_send"}).encode(),
-                                     headers={"Authorization": f"Token {key}", "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            print("email queued:", r.status)
+                                     headers={"Authorization": f"Token {key}", "Content-Type": "application/json",
+                                              # Buttondown asks API senders to confirm that sending (not drafting) is intended
+                                              "X-Buttondown-Live-Dangerously": "true"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                print("email queued:", r.status)
+        except urllib.error.HTTPError as e:
+            print("Buttondown refused the email:", e.code, e.read().decode("utf-8", "replace")[:500])
+            raise
     print(digest["headline"])
 
 
