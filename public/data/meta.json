@@ -1,7 +1,7 @@
 {
  "lastRun": "2026-12-15",
- "summary": "6 new signals, 0 papers, 0 reviews opened",
- "ranAt": "2026-12-15T13:02:45+00:00",
+ "summary": "7 new signals, 0 papers, 0 reviews opened",
+ "ranAt": "2026-12-15T13:17:27+00:00",
  "sources": {
   "arXiv": {
    "ok": 34,
@@ -14,8 +14,8 @@
    "off": false
   },
   "News": {
-   "ok": 34,
-   "failed": 0,
+   "ok": 32,
+   "failed": 2,
    "off": false
   },
   "HackerNews": {
