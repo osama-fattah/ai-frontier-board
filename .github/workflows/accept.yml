@@ -6,6 +6,8 @@ permissions:
   contents: write
   issues: write
 concurrency: board-data
+env:
+  RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
 jobs:
   accept:
     if: github.event.label.name == 'accepted' && contains(github.event.issue.labels.*.name, 'submission')
@@ -36,3 +38,8 @@ jobs:
             gh issue comment "$ISSUE_NUMBER" --body "Accepted and added to the board. It will appear on the site within a couple of minutes."
             gh issue close "$ISSUE_NUMBER"
           fi
+      - name: Tell Render to publish
+        if: env.RENDER_DEPLOY_HOOK != ''
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK" > /dev/null
