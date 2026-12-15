@@ -1,0 +1,97 @@
+name: Submit a paper
+description: Add a paper that solves, claims to solve or advances a problem on the AI Frontier Board
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for contributing. A maintainer checks the paper against your summary; accepted papers appear on the board and count toward your group's leaderboard score."
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem
+      options:
+        - "A room-temperature superconductor"
+        - "A virtual cell that predicts how cells respond"
+        - "AI that fixes real software issues on its own"
+        - "AI that runs a research project end to end"
+        - "Accurate long-term climate projections at local scale"
+        - "An AI-discovered drug approved for patients"
+        - "Controlling plasma in a fusion reactor"
+        - "Designing computer chips automatically"
+        - "Designing new proteins that do a chosen job"
+        - "Discovering useful new materials"
+        - "Driverless cars safer than human drivers"
+        - "Finding new antibiotics against resistant bacteria"
+        - "Flood warnings for rivers with no gauges"
+        - "General-purpose household robots"
+        - "Global weather forecasts better than physics models"
+        - "Machine-checked proofs for all of maths"
+        - "Mapping every connection in a brain"
+        - "Navier–Stokes existence and smoothness"
+        - "Predicting a protein's 3D shape from its sequence"
+        - "Predicting how proteins, DNA and drugs fit together"
+        - "Reading damaged and undeciphered ancient texts"
+        - "Restoring speech to people who can't speak"
+        - "Settling open research conjectures (Erdős problems and beyond)"
+        - "Solving olympiad maths at the level of the best students"
+        - "Spotting disease in medical scans as well as specialists"
+        - "Telling which genetic mutations cause disease"
+        - "The Riemann hypothesis"
+        - "Translation for every language, including rare ones"
+        - "Understanding animal communication"
+        - "Winning elite programming contests"
+        - "Suggest a new problem"
+    validations:
+      required: true
+  - type: input
+    id: paper_title
+    attributes:
+      label: Paper title
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+      placeholder: "Surname, Surname, Surname"
+    validations:
+      required: true
+  - type: input
+    id: group
+    attributes:
+      label: Group or lab
+      description: "Used for the leaderboard. Separate several with a semicolon."
+  - type: input
+    id: link
+    attributes:
+      label: Link (arXiv, DOI or journal)
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: input
+    id: venue
+    attributes:
+      label: Venue
+  - type: input
+    id: pubdate
+    attributes:
+      label: Publication date (YYYY-MM-DD)
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What it does
+      options:
+        - "Contribution"
+        - "Major step"
+        - "Claims a full solution (not yet verified)"
+        - "Solves the problem"
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What did you show?
+      description: "Two or three sentences. If you're suggesting a new problem, describe it here."
+    validations:
+      required: true

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Frontier Board</title>
+<meta name="description" content="A live leaderboard of hard problems AI could solve across science, maths and medicine: what is solved, claimed, in progress or open, with the papers behind each step.">
+<meta property="og:title" content="AI Frontier Board"><meta property="og:description" content="Which hard problems has AI already cracked? Status, papers and a researcher leaderboard.">
+<meta name="claude:search" content="A living catalogue of hard problems across science, maths, medicine and engineering that AI could plausibly solve, each marked solved, claimed, in progress or open, with the papers behind it. Visitors browse a mosaic of problems, switch between plain-language and researcher views, see a leaderboard of research groups, and submit their own papers for review. Dark plum page in the style of a scoreboard or tracker, like a Papers with Code leaderboard for grand challenges.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--line:#3a2742;--ink:#fff;--mute:#c8b8d2;--rose:#ff8fa3;--dusk:#8f7aa8;--prog:#d7a6e0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+a{color:var(--rose)}button,input,select,textarea{font:inherit;font-size:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{font:600 18px "Inter Tight",sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:4px;overflow-x:auto}.links a{color:var(--mute);text-decoration:none;padding:10px 10px;white-space:nowrap;flex:none}.links a:hover{color:#fff}
+.mode{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.mode button{background:none;border:0;color:var(--mute);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px;font-size:14px}
+.mode button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;font-weight:600}
+</style>
+<nav><div class="wrap">
+<a class="brand" href="#top">AI Frontier Board</a>
+<div class="links"><a href="#problems">Problems</a><a href="#leaderboard">Leaderboard</a><a href="#updates">Latest</a><a href="#submit">Submit a paper</a><a href="#about">How it works</a></div>
+<div class="mode" role="group" aria-label="Reading level"><button id="m-lay" aria-pressed="true">Plain English</button><button id="m-res" aria-pressed="false">Researcher</button></div>
+</div></nav>
+
+<style>
+#top{padding:clamp(32px,6vw,64px) 0 40px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-weight:300;font-size:clamp(36px,5.4vw,56px);letter-spacing:-.02em}
+.hero p{color:var(--mute);max-width:60ch;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:28px}
+.stat b{display:block;font:300 clamp(36px,4.5vw,52px)/1 "Inter Tight",sans-serif}
+.stat span{color:var(--mute);font-size:14px;display:flex;gap:8px;align-items:center}
+.dot{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+.s-solved{background:#fff}.s-claimed{background:var(--rose)}.s-major{background:var(--prog)}.s-active{background:var(--dusk)}.s-open{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dusk)}
+.mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.tile{border:0;border-radius:6px;padding:10px;text-align:left;min-height:84px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:#1a0f1f;font:500 13px/1.25 Inter,sans-serif;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}.tile small{font-size:11px;opacity:.75;font-weight:600}
+.tile.s-active,.tile.s-open{color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;color:var(--mute);font-size:13px}.legend span{display:flex;gap:6px;align-items:center}
+.sync{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header id="top"><div class="wrap hero">
+<div>
+<h1>Which hard problems has AI already cracked?</h1>
+<p>A live map of problems across science, maths, medicine and engineering that AI could plausibly solve in the next few years: what's done, what's claimed, what's moving, and the papers behind each step.</p>
+<div class="stats" id="stats"></div>
+<p class="sync" id="sync">Loading the board…</p>
+</div>
+<div>
+<div class="mosaic" id="mosaic" aria-label="All problems by status"></div>
+<div class="legend"><span><i class="dot s-solved"></i>Solved</span><span><i class="dot s-claimed"></i>Claimed, under review</span><span><i class="dot s-major"></i>Major progress</span><span><i class="dot s-active"></i>Early progress</span><span><i class="dot s-open"></i>Open</span></div>
+</div>
+</div></header>
+
+<style>
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:-.01em;margin-bottom:10px}
+.lede{color:var(--mute);max-width:68ch;margin:0 0 24px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{background:var(--bg2);border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{border-color:var(--rose);color:#fff;background:#3a1f33}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.search input,.search select{background:var(--bg2);border:1px solid var(--line);color:#fff;border-radius:8px;padding:10px 12px;min-height:44px}
+.search input{flex:1 1 240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.card:hover{border-color:var(--dusk)}
+.card h3{font-size:20px;font-weight:500}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#ffffff14;color:#fff}
+.empty{color:var(--mute);padding:24px 0}
+</style>
+<section id="problems"><div class="wrap">
+<h2>The problems</h2>
+<p class="lede">Tap any problem for the full story and every paper on it. Switch to the Researcher view at the top for benchmarks and technical framing.</p>
+<div class="search"><input id="q" type="search" placeholder="Search problems, papers, groups" aria-label="Search"><select id="fs" aria-label="Status"><option value="">Any status</option><option value="solved">Solved</option><option value="claimed">Claimed, under review</option><option value="major">Major progress</option><option value="active">Early progress</option><option value="open">Open</option></select></div>
+<div class="filters" id="domains"></div>
+<div class="grid" id="cards"></div>
+</div></section>
+
+<style>
+.lb{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center}
+.row .rk{font:300 22px "Inter Tight",sans-serif;color:var(--mute)}
+.row .nm{font-weight:600}.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--rose)}
+.row .pts{font:300 26px "Inter Tight",sans-serif}
+.row:first-child .pts,.row:first-child .rk{color:var(--rose)}
+.scoring{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+</style>
+<section id="leaderboard"><div class="wrap">
+<h2>Leaderboard</h2>
+<p class="lede">Research groups ranked by what their papers did to problems on this board. Points are earned per paper, and community papers count once they've been reviewed.</p>
+<div class="scoring"><span class="badge"><i class="dot s-solved"></i>Solved a problem: 10</span><span class="badge"><i class="dot s-claimed"></i>Claimed solution: 6</span><span class="badge"><i class="dot s-major"></i>Major step: 4</span><span class="badge"><i class="dot s-active"></i>Contribution: 2</span></div>
+<div class="lb" id="lb"></div>
+</div></section>
+
+<style>
+.feed{display:grid;gap:0}
+.item{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item time{color:var(--mute);font-size:14px}
+.item a{color:#fff;font-weight:500;text-decoration-color:var(--dusk)}
+.item p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.src{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:6px;white-space:nowrap}
+@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section id="updates"><div class="wrap">
+<h2>Latest papers and claims</h2>
+<p class="lede">Everything added to the board, newest first. A weekly scan of new research adds papers marked "auto-scan"; each one links to its source.</p>
+<div class="feed" id="feed"></div>
+</div></section>
+
+<style>
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+label.full{grid-column:1/-1}
+form input,form select,form textarea{background:var(--bg2);border:1px solid var(--line);color:#fff;border-radius:8px;padding:11px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+.btn{background:var(--rose);color:#1a0f1f;border:0;border-radius:999px;padding:12px 22px;font-weight:600;min-height:44px;cursor:pointer;justify-self:start}
+.btn:disabled{opacity:.5;cursor:default}
+#fmsg{grid-column:1/-1;margin:0;color:var(--mute)}
+.pending{margin-top:32px}
+.pending h3{font-size:20px;font-weight:500;margin-bottom:8px}
+@media(max-width:640px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="submit"><div class="wrap">
+<h2>Solved something? Put it on the board.</h2>
+<p class="lede">Submit a paper or preprint that solves, claims to solve or advances one of these problems. The form opens a pre-filled submission on GitHub, where it is publicly reviewed against the paper before it reaches the leaderboard. Propose a new problem the same way by choosing "Suggest a new problem".</p>
+<form id="form">
+<label class="full">Problem<select id="f-prob" required></select></label>
+<label class="full">Paper title<input id="f-title" required maxlength="300"></label>
+<label>Authors<input id="f-auth" required maxlength="300" placeholder="Surname, Surname, Surname"></label>
+<label>Group or lab<input id="f-group" maxlength="120" placeholder="Used for the leaderboard"></label>
+<label>Link (arXiv, DOI or journal)<input id="f-url" type="url" required placeholder="https://"></label>
+<label>What it does<select id="f-kind"><option value="solved">Solves the problem</option><option value="major">Major step</option><option value="step" selected>Contribution</option><option value="claimed">Claims a full solution (not yet verified)</option></select></label>
+<label class="full">In two or three sentences, what did you show?<textarea id="f-claim" required maxlength="1200"></textarea></label>
+<label>Venue<input id="f-venue" maxlength="120" placeholder="e.g. Nature, NeurIPS, arXiv"></label><label>Publication date<input id="f-date" type="date"></label><button class="btn" id="f-btn" type="submit">Continue to GitHub to submit</button>
+<p id="fmsg" role="status"></p>
+</form>
+<div class="pending"><h3>Awaiting review</h3><div class="feed" id="pend"></div></div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.how h3{font-size:20px;font-weight:500;margin-bottom:6px}.how p{color:var(--mute);margin:0}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="wrap">
+<h2>How the board works</h2>
+<div class="how">
+<div><h3>Statuses are earned</h3><p>"Solved" needs a peer-reviewed result or community acceptance. Announced results that experts haven't verified stay "claimed, under review", however big the headline.</p></div>
+<div><h3>It updates itself</h3><p>Every Monday a scan searches arXiv for new papers on each problem and adds them as "auto-scan". They show up in the timelines right away, but only reviewed papers earn leaderboard points or change a status.</p></div>
+<div><h3>Anyone can contribute</h3><p>Researchers submit papers through the form, which opens a public GitHub submission. Accepted submissions join the problem's timeline and count toward their group's ranking.</p></div>
+</div>
+</div></section>
+<footer><div class="wrap">Problem framing and statuses are editorial judgements as of each update date; follow the paper links for the primary evidence. <span id="foot"></span> Data and code: <a id="repo-link" href="#">GitHub</a>.</div></footer>
+
+<style>
+dialog{background:var(--bg);color:#fff;border:1px solid var(--line);border-radius:16px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 40px)}
+dialog::backdrop{background:#0009}
+.dh{position:sticky;top:0;background:var(--bg);padding:22px 24px 14px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:start}
+.dh h3{font-size:clamp(24px,3.4vw,32px);font-weight:500;flex:1}
+.x{background:var(--bg2);border:1px solid var(--line);color:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer;font-size:20px;flex:none}
+.db{padding:18px 24px 28px}
+.db h4{font:600 14px Inter,sans-serif;color:var(--rose);margin:22px 0 6px}
+.db p{margin:0 0 8px}
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px 18px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:3px;background:var(--dusk)}
+.tl li.k-solved::before{background:#fff}.tl li.k-claimed::before{background:var(--rose)}.tl li.k-major::before{background:var(--prog)}
+.tl a{color:#fff;font-weight:500}.tl small{display:block;color:var(--mute)}
+.res{display:none}body.res .res{display:block}body.res .lay{display:none}
+</style>
+<dialog id="dlg" aria-labelledby="d-t"><div class="dh"><div style="flex:1"><div class="meta" id="d-m"></div><h3 id="d-t"></h3></div><button class="x" id="d-x" aria-label="Close">×</button></div><div class="db" id="d-b"></div></dialog>
+
+<script>
+{
+const REPO="osama-fattah/ai-frontier-board";
+const ST={solved:"Solved",claimed:"Claimed, under review",major:"Major progress",active:"Early progress",open:"Open"};
+const PTS={solved:10,claimed:6,major:4,step:2};
+const KL={solved:"Solved it",claimed:"Claims a solution",major:"Major step",step:"Contribution"};
+const KF={solved:"Solves the problem",claimed:"Claims a full solution (not yet verified)",major:"Major step",step:"Contribution"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=u=>/^https:\/\//.test(String(u||""))?esc(u):"";
+const $=id=>document.getElementById(id);
+let P=[],A=[],S=[],meta=null,dom="",openId=null;
+$("repo-link").href="https://github.com/"+REPO;
+
+let res=false;try{res=localStorage.getItem("mode")==="res"}catch(e){}
+const setMode=r=>{res=r;document.body.classList.toggle("res",r);$("m-lay").setAttribute("aria-pressed",!r);$("m-res").setAttribute("aria-pressed",r);try{localStorage.setItem("mode",r?"res":"lay")}catch(e){}};
+$("m-lay").onclick=()=>setMode(false);$("m-res").onclick=()=>setMode(true);setMode(res);
+
+const fmtD=d=>{if(!d)return"";const[y,m,dd]=String(d).split("-");const t=new Date(+y,(+m||1)-1,+dd||1);return t.toLocaleDateString(undefined,{year:"numeric",month:"short",day:dd?"numeric":undefined})};
+const papersOf=id=>A.filter(a=>a.problem===id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+
+function stats(){
+  const c={solved:0,claimed:0,major:0,active:0,open:0};P.forEach(p=>c[p.status]!=null&&c[p.status]++);
+  $("stats").innerHTML=[["solved",c.solved],["claimed",c.claimed],["major",c.major+c.active],["open",c.open]].map(([k,n])=>`<div class="stat"><b>${n}</b><span><i class="dot s-${k}"></i>${k==="major"?"In progress":ST[k]}</span></div>`).join("");
+  const last=meta?.lastRun;$("sync").textContent=`${P.length} problems · ${A.length} papers tracked`+(last?` · last research scan ${fmtD(String(last).slice(0,10))}`:"");
+  $("foot").textContent=last?`Last automatic scan: ${fmtD(String(last).slice(0,10))}.`:"";
+}
+function mosaic(){$("mosaic").innerHTML=P.map(p=>`<button class="tile s-${esc(p.status)}" data-id="${esc(p.id)}"><small>${esc(p.domain)}</small>${esc(p.short||p.title)}</button>`).join("")}
+function chips(){const ds=[...new Set(P.map(p=>p.domain))].sort();$("domains").innerHTML=["",...ds].map(d=>`<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dom}">${d?esc(d):"All domains"}</button>`).join("")}
+function cards(){
+  const q=$("q").value.trim().toLowerCase(),fs=$("fs").value;
+  const list=P.filter(p=>(!dom||p.domain===dom)&&(!fs||p.status===fs)&&(!q||[p.title,p.plain,p.tech,p.domain,...papersOf(p.id).map(a=>a.title+" "+a.group+" "+a.authors)].join(" ").toLowerCase().includes(q)));
+  $("cards").innerHTML=list.length?list.map(p=>{const n=papersOf(p.id).length;return`<button class="card" data-id="${esc(p.id)}"><div class="meta"><span class="badge"><i class="dot s-${esc(p.status)}"></i>${ST[p.status]||""}</span><span>${esc(p.domain)}</span></div><h3>${esc(p.title)}</h3><p class="lay">${esc(p.plain)}</p><p class="res">${esc(p.tech)}</p><div class="meta">${n} paper${n===1?"":"s"}${p.updated?` · updated ${fmtD(p.updated)}`:""}</div></button>`}).join(""):`<p class="empty">No problems match those filters.</p>`;
+}
+function board(){
+  const g={};
+  A.filter(a=>a.source!=="auto").forEach(a=>String(a.group||"").split(";").map(s=>s.trim()).filter(Boolean).forEach(n=>{g[n]??={n,pts:0,c:0,best:"step"};g[n].pts+=PTS[a.kind]||0;g[n].c++;if((PTS[a.kind]||0)>PTS[g[n].best])g[n].best=a.kind}));
+  const r=Object.values(g).sort((a,b)=>b.pts-a.pts||b.c-a.c).slice(0,20),max=r[0]?.pts||1;
+  $("lb").innerHTML=r.length?r.map((x,i)=>`<div class="row"><span class="rk">${i+1}</span><div class="nm">${esc(x.n)}<small>${x.c} paper${x.c===1?"":"s"} · best: ${KL[x.best]}</small><div class="bar"><i style="width:${Math.round(x.pts/max*100)}%"></i></div></div><span class="pts">${x.pts}</span></div>`).join(""):`<p class="empty">No ranked papers yet.</p>`;
+}
+const pname=id=>P.find(p=>p.id===id)?.title||id;
+function feed(){
+  const r=[...A].sort((a,b)=>String(b.added||b.date).localeCompare(String(a.added||a.date))||String(b.date).localeCompare(String(a.date))).slice(0,25);
+  $("feed").innerHTML=r.map(a=>{const u=url(a.url);return`<div class="item"><time>${esc(fmtD(a.added||a.date))}</time><div>${u?`<a href="${u}" target="_blank" rel="noopener">${esc(a.title)}</a>`:esc(a.title)}<span class="src">${a.source==="auto"?"auto-scan":a.source==="community"?"community":"curated"}</span><p>${esc(KL[a.kind]||"")} · ${esc(pname(a.problem))} · ${esc(a.group||a.authors)}</p></div></div>`}).join("");
+}
+function pend(){
+  $("pend").innerHTML=S.length?S.map(s=>`<div class="item"><time>${esc(fmtD(String(s.created_at||"").slice(0,10)))}</time><div><a href="${url(s.html_url)}" target="_blank" rel="noopener">${esc(String(s.title||"").replace(/^\[Submission\]\s*/,""))}</a><span class="src">pending</span><p>Opened by ${esc(s.user?.login||"")}</p></div></div>`).join(""):`<p class="empty">Nothing waiting right now.</p>`;
+}
+function probSelect(){
+  const cur=$("f-prob").value;
+  $("f-prob").innerHTML=`<option value="" disabled ${cur?"":"selected"}>Choose a problem</option>`+[...P].sort((a,b)=>a.title.localeCompare(b.title)).map(p=>`<option value="${esc(p.id)}">${esc(p.title)}</option>`).join("")+`<option value="new">Suggest a new problem</option>`;
+  if(cur)$("f-prob").value=cur;
+}
+function show(id){
+  const p=P.find(x=>x.id===id);if(!p)return;openId=id;
+  $("d-m").innerHTML=`<span class="badge"><i class="dot s-${esc(p.status)}"></i>${ST[p.status]||""}</span><span>${esc(p.domain)}</span>${p.horizon?`<span>· ${esc(p.horizon)}</span>`:""}`;
+  $("d-t").textContent=p.title;
+  const ps=papersOf(id);
+  $("d-b").innerHTML=`<h4>What it is</h4><p>${esc(p.plain)}</p><div class="res"><h4>Technical framing</h4><p>${esc(p.tech)}</p>${p.benchmark?`<h4>How progress is measured</h4><p>${esc(p.benchmark)}</p>`:""}</div><h4>Why it matters</h4><p>${esc(p.why)}</p><h4>Where it stands</h4><p>${esc(p.state)}</p><h4>Papers and milestones</h4>${ps.length?`<ul class="tl">${ps.map(a=>{const u=url(a.url);return`<li class="k-${esc(a.kind)}">${u?`<a href="${u}" target="_blank" rel="noopener">${esc(a.title)}</a>`:esc(a.title)}<small>${esc(a.authors)}${a.venue?" · "+esc(a.venue):""} · ${esc(fmtD(a.date))}</small><small>${esc(KL[a.kind]||"")}${a.note?" · "+esc(a.note):""}</small></li>`}).join("")}</ul>`:`<p>No papers yet.</p>`}<p><a href="#submit" id="d-sub">Submit a paper on this problem</a></p>`;
+  $("d-sub").onclick=()=>{$("dlg").close();$("f-prob").value=id};
+  if(!$("dlg").open)$("dlg").showModal();
+  if(location.hash!=="#p-"+id)history.replaceState(null,"","#p-"+id);
+}
+$("d-x").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("close",()=>{openId=null;if(location.hash.startsWith("#p-"))history.replaceState(null,"","#problems")});
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-id]");if(t)show(t.dataset.id);const c=e.target.closest("[data-d]");if(c){dom=c.dataset.d;chips();cards()}});
+$("q").oninput=cards;$("fs").onchange=cards;
+const fromHash=()=>{const h=location.hash;if(h.startsWith("#p-")&&P.length)show(h.slice(3))};
+addEventListener("hashchange",fromHash);
+
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const u=$("f-url").value.trim();if(!/^https:\/\//.test(u)){$("fmsg").textContent="Please use an https link.";return}
+  const pid=$("f-prob").value,title=$("f-title").value.trim();
+  const q=new URLSearchParams({template:"submit-paper.yml",title:"[Submission] "+title,labels:"submission",
+    problem:pid==="new"?"Suggest a new problem":pname(pid),paper_title:title,authors:$("f-auth").value.trim(),group:$("f-group").value.trim(),
+    link:u,venue:$("f-venue").value.trim(),pubdate:$("f-date").value,kind:KF[$("f-kind").value],claim:$("f-claim").value.trim()});
+  const gh=`https://github.com/${REPO}/issues/new?${q}`;
+  const w=window.open(gh,"_blank","noopener");
+  $("fmsg").innerHTML=`Your submission is ready on GitHub. ${w?"Check the new tab and press <b>Create</b> to send it.":`<a href="${esc(gh)}" target="_blank" rel="noopener">Open it on GitHub</a> and press <b>Create</b>.`} You'll need a free GitHub account.`;
+});
+
+const get=p=>fetch(p,{cache:"no-cache"}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+Promise.all([get("data/problems.json"),get("data/papers.json"),get("data/meta.json").catch(()=>null)]).then(([p,a,m])=>{
+  P=p.sort((x,y)=>(x.order??99)-(y.order??99));A=a;meta=m;
+  stats();mosaic();chips();cards();board();feed();probSelect();fromHash();
+}).catch(()=>{$("sync").textContent="Couldn't load the board. Refresh to try again."});
+fetch(`https://api.github.com/repos/${REPO}/issues?labels=submission&state=open&per_page=20`).then(r=>r.ok?r.json():[]).then(x=>{S=Array.isArray(x)?x.filter(i=>!i.pull_request):[];pend()}).catch(()=>pend());
+}
+</script>
+</body>
+</html>

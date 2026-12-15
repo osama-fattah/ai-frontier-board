@@ -1,0 +1,25 @@
+name: Weekly research scan
+on:
+  schedule:
+    - cron: "53 5 * * 1"   # Mondays 11:23 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: board-data
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/scan.py
+      - run: python scripts/make_template.py
+      - name: Commit new papers
+        run: |
+          git config user.name "frontier-board-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data .github/ISSUE_TEMPLATE
+          git diff --cached --quiet || git commit -m "Weekly scan: $(date -u +%F)"
+          git push
