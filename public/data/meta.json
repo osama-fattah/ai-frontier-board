@@ -1,57 +1,63 @@
 {
  "lastRun": "2026-12-15",
- "summary": "488 new signals, 17 papers, 4 reviews opened",
- "ranAt": "2026-12-15T12:40:37+00:00",
+ "summary": "30 new signals, 0 papers, 0 reviews opened",
+ "ranAt": "2026-12-15T12:50:01+00:00",
  "sources": {
   "arXiv": {
    "ok": 34,
-   "failed": 0
+   "failed": 0,
+   "off": false
   },
   "OpenAlex": {
    "ok": 34,
-   "failed": 0
+   "failed": 0,
+   "off": false
   },
   "News": {
-   "ok": 33,
-   "failed": 1
+   "ok": 32,
+   "failed": 2,
+   "off": false
   },
   "HackerNews": {
    "ok": 34,
-   "failed": 0
+   "failed": 0,
+   "off": false
   },
   "Reddit": {
    "ok": 0,
-   "failed": 34
+   "failed": 34,
+   "off": false
   },
   "Bluesky": {
    "ok": 0,
-   "failed": 34
+   "failed": 34,
+   "off": false
   },
   "Mastodon": {
    "ok": 34,
-   "failed": 0
+   "failed": 0,
+   "off": false
   },
   "X": {
-   "ok": 34,
-   "failed": 0
+   "ok": 0,
+   "failed": 0,
+   "off": true
   },
   "GitHub": {
    "ok": 34,
-   "failed": 0
+   "failed": 0,
+   "off": false
   },
   "Wikipedia": {
    "ok": 34,
-   "failed": 0
+   "failed": 0,
+   "off": false
   },
   "Authority": {
    "ok": 34,
-   "failed": 0
+   "failed": 0,
+   "off": false
   }
  },
- "reviews": [
-  "variant-effects",
-  "erdos-problems",
-  "autoformalization",
-  "software-engineering"
- ]
+ "reviews": []
 }
