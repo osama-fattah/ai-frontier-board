@@ -28,8 +28,10 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-block:8px}
-@media(max-width:760px){nav .wrap{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding-block:6px}.links{grid-column:1/-1;grid-row:2;margin-inline:-8px}.links a{padding:8px}.mode button{padding:6px 12px;min-height:36px}}
-.brand{font:600 18px "Inter Tight",sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+@media(max-width:760px){nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding-block:6px}.links{grid-column:1/-1;grid-row:2;margin-inline:-8px}.links a{padding:8px}.mode button{padding:6px 9px;min-height:36px;font-size:13px}nav .brand{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;display:block;margin:0}nav .lg{display:none}nav .sh{display:inline}}
+.sh{display:none}
+.brand{font:600 18px "Inter Tight",sans-serif;color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav .wrap{flex-wrap:nowrap}
 .links{display:flex;gap:4px;overflow-x:auto}.links a{color:var(--mute);text-decoration:none;padding:10px 10px;white-space:nowrap;flex:none}.links a:hover{color:#fff}
 .mode{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .mode button{background:none;border:0;color:var(--mute);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px;font-size:14px}
@@ -37,8 +39,8 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wra
 </style>
 <nav><div class="wrap">
 <a class="brand" href="#top">AI Frontier Board</a>
-<div class="links"><a href="#milestones">Milestones</a><a href="#digest">This week</a><a href="#problems">Problems</a><a href="#watch">Being checked</a><a href="#leaderboard">Leaderboard</a><a href="#updates">Latest</a><a href="#submit">Submit a paper</a><a href="#about">How it works</a></div>
-<div class="mode" role="group" aria-label="Reading level"><button id="m-lay" aria-pressed="true">Plain English</button><button id="m-res" aria-pressed="false">Researcher</button></div>
+<div class="links"><a href="#problems">Problems</a><a href="#digest">This week</a><a href="#watch">Being checked</a><a href="#leaderboard">Leaderboard</a><a href="#submit">Submit a paper</a></div>
+<div class="mode" role="group" aria-label="Reading level"><button id="m-lay" aria-pressed="true"><span class="lg">Plain English</span><span class="sh">Simple</span></button><button id="m-res" aria-pressed="false">Researcher</button></div>
 </div></nav>
 
 <style>
@@ -52,8 +54,8 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wra
 .dot{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
 .s-solved{background:#fff}.s-claimed{background:var(--rose)}.s-major{background:var(--prog)}.s-active{background:var(--dusk)}.s-open{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dusk)}
 .mosaic{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
-.tile{border:0;border-radius:6px;padding:10px;text-align:left;min-height:84px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:#1a0f1f;font:500 13px/1.25 Inter,sans-serif;transition:transform .15s}
-.tile:hover{transform:translateY(-2px)}.tile small{font-size:11px;opacity:.75;font-weight:600}
+.tile{border:0;border-radius:6px;padding:9px 10px;text-align:left;min-height:88px;gap:4px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:#1a0f1f;font:500 13px/1.25 Inter,sans-serif;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}.tile small{font-size:11px;opacity:.75}.tile em{font-style:normal;font-size:11px;font-weight:600;text-transform:none;letter-spacing:.01em}
 .tile.s-active,.tile.s-open{color:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;color:var(--mute);font-size:13px}.legend span{display:flex;gap:6px;align-items:center}
 .sync{font-size:13px;color:var(--mute);margin-top:16px}
@@ -126,6 +128,11 @@ section h2{font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:-.01em;
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#ffffff14;color:#fff}
 .empty{color:var(--mute);padding:24px 0}
+.more{background:none;border:1px solid var(--line);color:#fff;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;margin-top:16px;font-size:15px}
+.seg{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+@media(max-width:640px){.filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.chip{flex:none}
+.card p.lay,.card p.res:not(.bench){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}body:not(.mode-res) .card p.res{display:none}
+.card{padding:16px;gap:8px}.card h3{font-size:18px}.tile{min-height:80px}}
 </style>
 <section id="problems"><div class="wrap">
 <h2>The problems</h2>
@@ -169,7 +176,7 @@ section h2{font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:-.01em;
 <h2>Leaderboard</h2>
 <p class="lede">Research groups ranked by what their papers did to problems on this board. Points are earned per paper, and community papers count once they've been reviewed.</p>
 <div class="scoring"><span class="badge"><i class="dot s-solved"></i>Solved a problem: 10</span><span class="badge"><i class="dot s-claimed"></i>Claimed solution: 6</span><span class="badge"><i class="dot s-major"></i>Major step: 4</span><span class="badge"><i class="dot s-active"></i>Contribution: 2</span></div>
-<div class="lb" id="lb"></div>
+<div class="lb" id="lb"></div><button class="more" id="lb-more" hidden>Show all groups</button>
 </div></section>
 
 <style>
@@ -184,7 +191,7 @@ section h2{font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:-.01em;
 <section id="updates"><div class="wrap">
 <h2>Latest papers and claims</h2>
 <p class="lede">Everything added to the board, newest first. The daily verification run adds new research marked "auto-scan"; each one links to its source.</p>
-<div class="feed" id="feed"></div>
+<div class="seg"><button class="chip" id="f-rev" aria-pressed="true">Reviewed papers</button><button class="chip" id="f-all" aria-pressed="false">Include auto-found</button></div><div class="feed" id="feed"></div><button class="more" id="feed-more" hidden>Show more</button>
 </div></section>
 
 <style>
@@ -231,7 +238,7 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid
 <div><h3>Anyone can contribute</h3><p>Researchers submit papers through the form, which opens a public GitHub submission. Accepted submissions join the problem's timeline and count toward their group's ranking.</p></div>
 </div>
 </div></section>
-<footer><div class="wrap">Problem framing and statuses are editorial judgements as of each update date; follow the paper links for the primary evidence. <span id="foot"></span> Data and code: <a id="repo-link" href="#">GitHub</a>.</div></footer>
+<footer><div class="wrap">Problem framing and statuses are editorial judgements as of each update date; follow the paper links for the primary evidence. <span id="foot"></span> <a href="#milestones">Milestones</a> · <a href="#updates">Latest papers</a> · <a href="#about">How it works</a> · <a href="feed.xml">RSS</a> · Data and code: <a id="repo-link" href="#">GitHub</a>.</div></footer>
 
 <style>
 dialog{background:var(--bg);color:#fff;border:1px solid var(--line);border-radius:16px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 40px)}
@@ -254,6 +261,7 @@ dialog::backdrop{background:#0009}
 <script>
 {
 const REPO="osama-fattah/ai-frontier-board";
+const SHORT={solved:"Solved",claimed:"Claimed",major:"Major progress",active:"Early progress",open:"Open"};
 const ST={solved:"Solved",claimed:"Claimed, under review",major:"Major progress",active:"Early progress",open:"Open"};
 const PTS={solved:10,claimed:6,major:4,step:2};
 const KL={solved:"Solved it",claimed:"Claims a solution",major:"Major step",step:"Contribution"};
@@ -284,20 +292,21 @@ function stats(){
   const last=meta?.lastRun;$("sync").textContent=`${P.length} problems · ${A.length} papers tracked`+(last?` · last verification run ${fmtD(String(last).slice(0,10))}`:"");
   $("foot").textContent=last?`Last verification run: ${fmtD(String(last).slice(0,10))}.`:"";
 }
-function mosaic(){$("mosaic").innerHTML=P.map(p=>`<button class="tile s-${esc(p.status)}" data-id="${esc(p.id)}"><small>${esc(p.domain)}</small>${esc(p.short||p.title)}</button>`).join("")}
+function mosaic(){$("mosaic").innerHTML=P.map(p=>`<button class="tile s-${esc(p.status)}" data-id="${esc(p.id)}" aria-label="${esc(p.title)}: ${esc(ST[p.status]||"")}"><em>${esc(SHORT[p.status]||"")}</em><span>${esc(p.short||p.title)}</span><small>${esc(p.domain)}</small></button>`).join("")}
 function chips(){const ds=[...new Set(P.map(p=>p.domain))].sort();$("domains").innerHTML=["",...ds].map(d=>`<button class="chip" data-d="${esc(d)}" aria-pressed="${d===dom}">${d?esc(d):"All domains"}</button>`).join("")}
 function cards(){
   const q=$("q").value.trim().toLowerCase(),fs=$("fs").value;
   const list=P.filter(p=>(!dom||p.domain===dom)&&(!fs||p.status===fs)&&(!q||[p.title,p.plain,p.tech,p.domain,...papersOf(p.id).map(a=>a.title+" "+a.group+" "+a.authors)].join(" ").toLowerCase().includes(q)));
-  $("cards").innerHTML=list.length?list.map(p=>{const n=papersOf(p.id).length;return`<button class="card" data-id="${esc(p.id)}"><div class="meta"><span class="badge"><i class="dot s-${esc(p.status)}"></i>${ST[p.status]||""}</span><span>${esc(p.domain)}</span></div><h3>${esc(p.title)}</h3><p class="lay">${esc(p.plain)}</p><p class="res">${esc(p.tech)}</p>${p.benchmark?`<p class="res bench">Measured by: ${esc(p.benchmark)}</p>`:""}<div class="meta">${LV[p.evidence?.level||0]} · ${n} paper${n===1?"":"s"}${p.updated?` · updated ${fmtD(p.updated)}`:""}</div></button>`}).join(""):`<p class="empty">No problems match those filters.</p>`;
+  $("cards").innerHTML=list.length?list.map(p=>{const n=papersOf(p.id).length;return`<button class="card" data-id="${esc(p.id)}"><div class="meta"><span class="badge"><i class="dot s-${esc(p.status)}"></i>${ST[p.status]||""}</span><span>${esc(p.domain)}</span></div><h3>${esc(p.title)}</h3><p class="lay">${esc(p.plain)}</p><p class="res">${esc(p.tech)}</p>${p.benchmark?`<p class="res bench">Measured by: ${esc(p.benchmark)}</p>`:""}<div class="meta">${n} paper${n===1?"":"s"}${p.updated?` · updated ${fmtD(p.updated)}`:""}</div></button>`}).join(""):`<p class="empty">No problems match those filters.</p>`;
 }
 function board(){
   const g={};
   A.filter(a=>a.source!=="auto").forEach(a=>String(a.group||"").split(";").map(s=>s.trim()).filter(Boolean).forEach(n=>{g[n]??={n,pts:0,c:0,best:"step"};g[n].pts+=PTS[a.kind]||0;g[n].c++;if((PTS[a.kind]||0)>PTS[g[n].best])g[n].best=a.kind}));
-  const r=Object.values(g).sort((a,b)=>b.pts-a.pts||b.c-a.c).slice(0,20),max=r[0]?.pts||1;
+  const all=Object.values(g).sort((a,b)=>b.pts-a.pts||b.c-a.c),r=all.slice(0,lbAll?40:10),max=all[0]?.pts||1;
+  $("lb-more").hidden=lbAll||all.length<=10;
   $("lb").innerHTML=r.length?r.map((x,i)=>`<div class="row"><span class="rk">${i+1}</span><div class="nm">${esc(x.n)}<small>${x.c} paper${x.c===1?"":"s"} · best: ${KL[x.best]}</small><div class="bar"><i style="width:${Math.round(x.pts/max*100)}%"></i></div></div><span class="pts">${x.pts}</span></div>`).join(""):`<p class="empty">No ranked papers yet.</p>`;
 }
-const LV=["Not started","Rumour","Claimed","Independently checked","Peer-reviewed or recognised"];
+const LV=["No claims yet","Rumour","Claimed","Independently checked","Peer-reviewed or recognised"];
 const KN={authority:"Authority",journal:"Journal",reference:"Wikipedia",preprint:"Preprint",news:"News",code:"Code",forum:"Forum",social:"Social"};
 const sigRow=g=>{const u=url(g.url);return`<div class="item"><time>${esc(fmtD(g.date||g.found))}</time><div><span class="kind k-${esc(g.kind)}">${esc(KN[g.kind]||g.kind)}</span>${g.negative?'<span class="neg">Objection · </span>':""}${u?`<a href="${u}" target="_blank" rel="noopener nofollow">${esc(g.title)}</a>`:esc(g.title)}<p>${esc(g.source||"")} · ${esc(pname(g.problem))} · unverified</p></div></div>`};
 function watch(){
@@ -308,8 +317,10 @@ function watch(){
   const h=meta?.sources;$("health").innerHTML=h?`<span>Sources in the last run:</span>`+Object.entries(h).map(([k,v])=>`<span>${esc(k)} ${v.off?"off":v.failed?`${v.ok}/${v.ok+v.failed}`:"✓"}</span>`).join(""):"";
 }
 const pname=id=>P.find(p=>p.id===id)?.title||id;
+let lbAll=false,feedAll=false,feedN=10;
 function feed(){
-  const r=[...A].sort((a,b)=>String(b.added||b.date).localeCompare(String(a.added||a.date))||String(b.date).localeCompare(String(a.date))).slice(0,25);
+  const src=feedAll?A:A.filter(a=>a.source!=="auto");
+  const full=[...src].sort((a,b)=>String(b.added||b.date).localeCompare(String(a.added||a.date))||String(b.date).localeCompare(String(a.date))).slice(0,60);const r=full.slice(0,feedN);$("feed-more").hidden=full.length<=feedN;
   $("feed").innerHTML=r.map(a=>{const u=url(a.url);return`<div class="item"><time>${esc(fmtD(a.added||a.date))}</time><div>${u?`<a href="${u}" target="_blank" rel="noopener">${esc(a.title)}</a>`:esc(a.title)}<span class="src">${a.source==="auto"?"auto-scan":a.source==="community"?"community":"curated"}</span><p>${esc(KL[a.kind]||"")} · ${esc(pname(a.problem))} · ${esc(a.group||a.authors)}</p></div></div>`}).join("");
 }
 function pend(){
@@ -336,7 +347,11 @@ $("d-x").onclick=()=>$("dlg").close();
 $("dlg").addEventListener("close",()=>{openId=null;if(location.hash.startsWith("#p-"))history.replaceState(null,"","#problems")});
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 document.addEventListener("click",e=>{const t=e.target.closest("[data-id]");if(t)show(t.dataset.id);const c=e.target.closest("[data-d]");if(c){dom=c.dataset.d;chips();cards()}});
-$("q").oninput=cards;$("fs").onchange=cards;
+$("q").oninput=cards;
+$("lb-more").onclick=()=>{lbAll=true;board()};
+$("feed-more").onclick=()=>{feedN+=10;feed()};
+const fm=a=>{feedAll=a;feedN=10;$("f-rev").setAttribute("aria-pressed",!a);$("f-all").setAttribute("aria-pressed",a);feed()};
+$("f-rev").onclick=()=>fm(false);$("f-all").onclick=()=>fm(true);$("fs").onchange=cards;
 const fromHash=()=>{const h=location.hash;if(h.startsWith("#p-")&&P.length)show(h.slice(3))};
 addEventListener("hashchange",fromHash);
 
