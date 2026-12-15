@@ -1,1 +1,57 @@
-{"lastRun": "2026-12-15", "summary": "Initial catalogue"}
+{
+ "lastRun": "2026-12-15",
+ "summary": "488 new signals, 17 papers, 4 reviews opened",
+ "ranAt": "2026-12-15T12:40:37+00:00",
+ "sources": {
+  "arXiv": {
+   "ok": 34,
+   "failed": 0
+  },
+  "OpenAlex": {
+   "ok": 34,
+   "failed": 0
+  },
+  "News": {
+   "ok": 33,
+   "failed": 1
+  },
+  "HackerNews": {
+   "ok": 34,
+   "failed": 0
+  },
+  "Reddit": {
+   "ok": 0,
+   "failed": 34
+  },
+  "Bluesky": {
+   "ok": 0,
+   "failed": 34
+  },
+  "Mastodon": {
+   "ok": 34,
+   "failed": 0
+  },
+  "X": {
+   "ok": 34,
+   "failed": 0
+  },
+  "GitHub": {
+   "ok": 34,
+   "failed": 0
+  },
+  "Wikipedia": {
+   "ok": 34,
+   "failed": 0
+  },
+  "Authority": {
+   "ok": 34,
+   "failed": 0
+  }
+ },
+ "reviews": [
+  "variant-effects",
+  "erdos-problems",
+  "autoformalization",
+  "software-engineering"
+ ]
+}
