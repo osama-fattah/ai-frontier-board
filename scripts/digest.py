@@ -96,9 +96,12 @@ def main():
         f"<language>en</language>{items}</channel></rss>")
 
     key = os.environ.get("BUTTONDOWN_API_KEY")
+    subject = f"AI Frontier Board: {digest['headline']}"
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":   # manual test runs get a unique subject
+        subject = f"[Test {datetime.now(timezone.utc).strftime('%H:%M UTC')}] " + subject
     if key and os.environ.get("SEND_EMAIL", "true") == "true":
         req = urllib.request.Request("https://api.buttondown.com/v1/emails", method="POST",
-                                     data=json.dumps({"subject": f"AI Frontier Board: {digest['headline']}", "body": body,
+                                     data=json.dumps({"subject": subject, "body": body,
                                                       "status": "about_to_send"}).encode(),
                                      headers={"Authorization": f"Token {key}", "Content-Type": "application/json",
                                               # Buttondown asks API senders to confirm that sending (not drafting) is intended
@@ -107,8 +110,12 @@ def main():
             with urllib.request.urlopen(req, timeout=60) as r:
                 print("email queued:", r.status)
         except urllib.error.HTTPError as e:
-            print("Buttondown refused the email:", e.code, e.read().decode("utf-8", "replace")[:500])
-            raise
+            detail = e.read().decode("utf-8", "replace")[:500]
+            if "email_duplicate" in detail:
+                print("Skipped: Buttondown says this email was already sent.")
+            else:
+                print("Buttondown refused the email:", e.code, detail)
+                raise
     print(digest["headline"])
 
 
