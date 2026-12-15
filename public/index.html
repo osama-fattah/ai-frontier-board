@@ -37,7 +37,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wra
 </style>
 <nav><div class="wrap">
 <a class="brand" href="#top">AI Frontier Board</a>
-<div class="links"><a href="#milestones">Milestones</a><a href="#problems">Problems</a><a href="#watch">Being checked</a><a href="#leaderboard">Leaderboard</a><a href="#updates">Latest</a><a href="#submit">Submit a paper</a><a href="#about">How it works</a></div>
+<div class="links"><a href="#milestones">Milestones</a><a href="#digest">This week</a><a href="#problems">Problems</a><a href="#watch">Being checked</a><a href="#leaderboard">Leaderboard</a><a href="#updates">Latest</a><a href="#submit">Submit a paper</a><a href="#about">How it works</a></div>
 <div class="mode" role="group" aria-label="Reading level"><button id="m-lay" aria-pressed="true">Plain English</button><button id="m-res" aria-pressed="false">Researcher</button></div>
 </div></nav>
 
@@ -88,6 +88,24 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wra
 .bench{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
 </style>
 <section id="milestones"><div class="wrap"><h2>Latest milestones</h2><div class="strip" id="strip"></div></div></section>
+<style>
+#digest .dg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,4vw,48px)}
+#digest h3{font:500 clamp(22px,3vw,28px)/1.15 "Inter Tight",sans-serif;margin:0 0 12px}
+#digest ul{margin:0 0 12px;padding-left:20px}#digest li{margin:6px 0;color:var(--mute)}#digest li b{color:#fff;font-weight:500}
+.sub{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start}
+.sub form{display:flex;gap:8px;flex-wrap:wrap;max-width:none;grid-template-columns:none}
+.sub input{flex:1 1 200px;background:var(--bg);border:1px solid var(--line);color:#fff;border-radius:999px;padding:11px 16px;min-height:44px}
+.sub p{margin:0;color:var(--mute);font-size:14px}
+@media(max-width:760px){#digest .dg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="digest"><div class="wrap">
+<h2>This week</h2>
+<div class="dg"><div id="dgbody"><p class="empty">Loading this week's summary…</p></div>
+<div class="sub"><h3 style="font-size:20px;margin:0">Get the weekly summary</h3>
+<p>Every Monday: what was solved, what's being claimed, and what's still being checked, in plain English.</p>
+<div id="subform"></div>
+<p><a href="feed.xml">Follow by RSS</a> in any feed reader.</p></div></div>
+</div></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <style>
@@ -285,7 +303,7 @@ const sigRow=g=>{const u=url(g.url);return`<div class="item"><time>${esc(fmtD(g.
 function watch(){
   const lim=new Date(Date.now()-14*864e5).toISOString().slice(0,10);
   const st=Object.fromEntries(P.map(p=>[p.id,p.status]));
-  const r=G.filter(g=>(g.claim||g.negative)&&(g.found||g.date||"")>=lim&&(st[g.problem]!=="solved"||g.negative)).sort((a,b)=>b.score-a.score).slice(0,20);
+  const r=G.filter(g=>(g.claim||g.negative)&&g.kind!=="code"&&(g.found||g.date||"")>=lim&&(st[g.problem]!=="solved"||g.negative)).sort((a,b)=>b.score-a.score).slice(0,20);
   $("watchfeed").innerHTML=r.length?r.map(sigRow).join(""):`<p class="empty">No new claims in the last two weeks.</p>`;
   const h=meta?.sources;$("health").innerHTML=h?`<span>Sources in the last run:</span>`+Object.entries(h).map(([k,v])=>`<span>${esc(k)} ${v.off?"off":v.failed?`${v.ok}/${v.ok+v.failed}`:"✓"}</span>`).join(""):"";
 }
@@ -339,6 +357,18 @@ Promise.all([get("data/problems.json"),get("data/papers.json"),get("data/meta.js
   P=p.sort((x,y)=>(x.order??99)-(y.order??99));A=a;meta=m;
   stats();mosaic();strip();chips();cards();board();feed();probSelect();fromHash();
   $("watchfeed").innerHTML=`<p class="empty">Loading the latest claims…</p>`;
+  get("data/digest.json").then(d=>{
+    const li=[...(d.changes||[]).map(c=>`<li><b>${esc(c.title)}</b> is now <b>${esc((ST[c.after]||"").toLowerCase())}</b> (was ${esc((ST[c.before]||"").toLowerCase())})</li>`),
+      ...(d.new_problems||[]).map(n=>`<li>New on the board: <b>${esc(n.title)}</b></li>`),
+      ...(d.milestones||[]).slice(0,4).map(m=>`<li>${esc(m.problem)}: <a href="${url(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a></li>`),
+      ...(d.being_checked||[]).slice(0,3).map(b=>`<li>Being checked: ${esc(b.problem)}, <a href="${url(b.url)}" target="_blank" rel="noopener nofollow">${esc(b.title)}</a></li>`)];
+    if(d.papers_added)li.push(`<li>${d.papers_added} new research papers added</li>`);
+    $("dgbody").innerHTML=`<h3>${esc(d.headline)}</h3><p class="empty" style="padding:0 0 8px">Week to ${esc(fmtD(d.week_ending))}</p><ul>${li.join("")||"<li>No changes this week.</li>"}</ul>`;
+  }).catch(()=>{$("dgbody").innerHTML=`<p class="empty">The first weekly summary arrives on Monday.</p>`});
+  get("data/config.json").then(c=>{const u=String(c.buttondown||"").replace(/[^A-Za-z0-9_-]/g,"");
+    $("subform").innerHTML=u?`<form action="https://buttondown.com/api/emails/embed-subscribe/${u}" method="post" target="_blank" id="bd"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button class="btn" type="submit">Subscribe</button></form>`:`<p>Email sign-up opens soon.</p>`;
+    const f=$("bd");if(f)f.addEventListener("submit",()=>setTimeout(()=>{f.reset();toast("Check your inbox to confirm")},300));
+  }).catch(()=>{});
   get("data/signals-top.json").then(g=>{G=Array.isArray(g)?g:[];watch();if(openId)show(openId)}).catch(()=>{$("watchfeed").innerHTML=`<p class="empty">Couldn't load the latest claims.</p>`});
 }).catch(()=>{$("sync").textContent="Couldn't load the board. Refresh to try again."});
 fetch(`https://api.github.com/repos/${REPO}/issues?labels=submission&state=open&per_page=20`).then(r=>r.ok?r.json():[]).then(x=>{S=Array.isArray(x)?x.filter(i=>!i.pull_request):[];pend()}).catch(()=>pend());

@@ -530,6 +530,10 @@ def main():
     write_top(signals)
     (DATA / "papers.json").write_text(json.dumps(papers + new_papers, ensure_ascii=False, indent=1))
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False))
+    hist = load(DATA / "history.json", {})        # daily status snapshot, used by the weekly digest
+    hist[TODAY] = {p["id"]: p["status"] for p in problems}
+    keep = sorted(hist)[-120:]
+    (DATA / "history.json").write_text(json.dumps({d: hist[d] for d in keep}, separators=(",", ":")))
     meta = load(DATA / "meta.json", {})
     meta.update(lastRun=TODAY, ranAt=NOW.isoformat(timespec="seconds"),
                 summary=f"{len(new_signals)} new signals, {len(new_papers)} papers, {len(reviews)} reviews opened",

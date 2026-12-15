@@ -8,6 +8,8 @@ A live map of hard problems across science, maths, medicine and engineering that
 - **Submissions:** researchers use the "Submit a paper" issue form. Adding the `accepted` label to a submission runs `scripts/accept.py`, which adds the paper and closes the issue.
 - **Hosting:** Render static site (free), publish directory `public`, auto-deploys on every push.
 
+- **Weekly digest:** `.github/workflows/digest.yml` runs `scripts/digest.py` every Monday at 09:13 IST. It compares statuses with a week ago (`public/data/history.json`, written by the daily run), writes `public/data/digest.json` (the site's "This week" section) and `public/feed.xml` (RSS), and emails subscribers through Buttondown when `BUTTONDOWN_API_KEY` is set. Put your Buttondown username in `public/data/config.json` to show the sign-up form.
+
 ## Evidence ladder
 | Level | Meaning | Examples |
 |---|---|---|
@@ -28,6 +30,7 @@ Social posts and code repositories alone never open a review: they show on the s
 ## Optional extras (repository secrets)
 - `ANTHROPIC_API_KEY`: Claude writes an advisory triage note on each review.
 - `X_BEARER_TOKEN`: adds X (Twitter) search, which needs a paid API plan.
+- `BUTTONDOWN_API_KEY`: sends the weekly digest by email (Buttondown is free up to 100 subscribers).
 - `BSKY_HANDLE` + `BSKY_APP_PASSWORD`: authenticated Bluesky search if the public endpoint is restricted.
 ## Editing data
 Edit `public/data/problems.json` or `public/data/papers.json` directly on GitHub. Statuses: `solved | claimed | major | active | open`. Paper kinds: `solved | claimed | major | step` (10/6/4/2 points).

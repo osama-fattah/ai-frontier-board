@@ -1,0 +1,100 @@
+{
+ "week_ending": "2026-12-15",
+ "headline": "The Riemann hypothesis: now solved",
+ "changes": [
+  {
+   "id": "riemann",
+   "title": "The Riemann hypothesis",
+   "before": "open",
+   "after": "solved"
+  }
+ ],
+ "new_problems": [
+  {
+   "id": "hodge",
+   "title": "Hodge conjecture",
+   "status": "open"
+  },
+  {
+   "id": "bsd",
+   "title": "Birch and Swinnerton-Dyer conjecture",
+   "status": "open"
+  },
+  {
+   "id": "p-vs-np",
+   "title": "P versus NP",
+   "status": "open"
+  },
+  {
+   "id": "yang-mills",
+   "title": "Yang–Mills existence and mass gap",
+   "status": "open"
+  }
+ ],
+ "milestones": [
+  {
+   "problem": "The Riemann hypothesis",
+   "id": "riemann",
+   "title": "Remark: a proof of the Riemann hypothesis (with Lean formalisation)",
+   "url": "https://alpo.ge/remark.pdf",
+   "kind": "solved"
+  },
+  {
+   "problem": "The Riemann hypothesis",
+   "id": "riemann",
+   "title": "The announced proof of the Riemann hypothesis: map, guide and verification dashboard",
+   "url": "https://github.com/nasqret/riemann-rev",
+   "kind": "step"
+  },
+  {
+   "problem": "The Riemann hypothesis",
+   "id": "riemann",
+   "title": "The Alpöge–Claude proof of the Riemann hypothesis",
+   "url": "https://arxiv.org/abs/2612.09198",
+   "kind": "step"
+  }
+ ],
+ "papers_added": 17,
+ "papers_by_problem": [
+  {
+   "problem": "Settling open research conjectures (Erdős problems and beyond)",
+   "id": "erdos-problems",
+   "count": 3
+  },
+  {
+   "problem": "Restoring speech to people who can't speak",
+   "id": "speech-neuroprosthesis",
+   "count": 3
+  },
+  {
+   "problem": "Mapping every connection in a brain",
+   "id": "connectome",
+   "count": 2
+  },
+  {
+   "problem": "AI that fixes real software issues on its own",
+   "id": "software-engineering",
+   "count": 2
+  },
+  {
+   "problem": "Translation for every language, including rare ones",
+   "id": "low-resource-translation",
+   "count": 1
+  },
+  {
+   "problem": "Driverless cars safer than human drivers",
+   "id": "self-driving",
+   "count": 1
+  }
+ ],
+ "being_checked": [
+  {
+   "problem": "Machine-checked proofs for all of maths",
+   "id": "autoformalization",
+   "title": "Lead section of 'Lean (proof assistant)' changed",
+   "url": "https://en.wikipedia.org/wiki/Lean_%28proof_assistant%29",
+   "source": "Wikipedia",
+   "objection": false
+  }
+ ]
+}
