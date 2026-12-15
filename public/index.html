@@ -146,6 +146,9 @@ section h2{font-weight:300;font-size:clamp(30px,4vw,44px);letter-spacing:-.01em;
 .ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0 10px}
 .ladder span{font-size:12px;padding:6px 6px 4px;border-top:4px solid var(--line);color:var(--mute)}
 .ladder span.on{border-color:var(--rose);color:#fff}
+.ladder.top{margin:12px 0 0;gap:3px}.ladder.top span{font-size:11px;line-height:1.25;padding:6px 2px 0}
+.ladder.top span.cur{font-weight:600}
+@media(max-width:640px){dialog .dh{position:static}dialog .x{position:sticky;top:8px}}
 .chk{list-style:none;padding:0;margin:0}.chk li{padding:4px 0 4px 26px;position:relative;font-size:15px}
 .chk li::before{position:absolute;left:0;top:4px;font-weight:600}
 .chk li.done::before{content:"✓";color:var(--rose)}.chk li.pending::before{content:"○";color:var(--mute)}.chk li.failed::before{content:"✕";color:#ff6b6b}
@@ -256,7 +259,7 @@ dialog::backdrop{background:#0009}
 .tl a{color:#fff;font-weight:500}.tl small{display:block;color:var(--mute)}
 .res{display:none}body.mode-res .res{display:block}body.mode-res .lay{display:none}
 </style>
-<dialog id="dlg" aria-labelledby="d-t"><div class="dh"><div style="flex:1"><div class="meta" id="d-m"></div><h3 id="d-t"></h3><p class="why" id="d-why"></p></div><button class="x" id="d-x" aria-label="Close">×</button></div><div class="db" id="d-b"></div></dialog>
+<dialog id="dlg" aria-labelledby="d-t"><div class="dh"><div style="flex:1"><div class="meta" id="d-m"></div><h3 id="d-t"></h3><div class="ladder top" id="d-lad" aria-label="Verification progress"></div><p class="why" id="d-why"></p></div><button class="x" id="d-x" aria-label="Close">×</button></div><div class="db" id="d-b"></div></dialog>
 
 <script>
 {
@@ -306,6 +309,7 @@ function board(){
   $("lb-more").hidden=lbAll||all.length<=10;
   $("lb").innerHTML=r.length?r.map((x,i)=>`<div class="row"><span class="rk">${i+1}</span><div class="nm">${esc(x.n)}<small>${x.c} paper${x.c===1?"":"s"} · best: ${KL[x.best]}</small><div class="bar"><i style="width:${Math.round(x.pts/max*100)}%"></i></div></div><span class="pts">${x.pts}</span></div>`).join(""):`<p class="empty">No ranked papers yet.</p>`;
 }
+const LVS=["","Rumour","Claimed","Checked","Recognised"];
 const LV=["No claims yet","Rumour","Claimed","Independently checked","Peer-reviewed or recognised"];
 const KN={authority:"Authority",journal:"Journal",reference:"Wikipedia",preprint:"Preprint",news:"News",code:"Code",forum:"Forum",social:"Social"};
 const sigRow=g=>{const u=url(g.url);return`<div class="item"><time>${esc(fmtD(g.date||g.found))}</time><div><span class="kind k-${esc(g.kind)}">${esc(KN[g.kind]||g.kind)}</span>${g.negative?'<span class="neg">Objection · </span>':""}${u?`<a href="${u}" target="_blank" rel="noopener nofollow">${esc(g.title)}</a>`:esc(g.title)}<p>${esc(g.source||"")} · ${esc(pname(g.problem))} · unverified</p></div></div>`};
@@ -336,8 +340,10 @@ function show(id){
   $("d-m").innerHTML=`<span class="badge"><i class="dot s-${esc(p.status)}"></i>${ST[p.status]||""}</span><span>${esc(p.domain)}</span>${p.horizon?`<span>· ${esc(p.horizon)}</span>`:""}`;
   $("d-t").textContent=p.title;
   $("d-why").textContent=MEAN[p.status]||"";
+  const lv=p.evidence?.level||0;
+  $("d-lad").innerHTML=[1,2,3,4].map(i=>`<span class="${lv>=i?"on":""}${lv===i?" cur":""}" title="${LV[i]}">${LVS[i]}</span>`).join("");
   const ps=papersOf(id);
-  $("d-b").innerHTML=`<h4>What it is</h4><p>${esc(p.plain)}</p><div class="res"><h4>Technical framing</h4><p>${esc(p.tech)}</p>${p.benchmark?`<h4>How progress is measured</h4><p>${esc(p.benchmark)}</p>`:""}</div><h4>Why it matters</h4><p>${esc(p.why)}</p><h4>Where it stands</h4><p>${esc(p.state)}</p><h4>Verification</h4><div class="ladder">${[1,2,3,4].map(i=>`<span class="${(p.evidence?.level||0)>=i?"on":""}">${LV[i]}</span>`).join("")}</div>${(p.evidence?.checks||[]).length?`<ul class="chk">${p.evidence.checks.map(c=>{const u=url(c.url);return`<li class="${esc(c.status)}">${u?`<a href="${u}" target="_blank" rel="noopener">${esc(c.label)}</a>`:esc(c.label)}</li>`}).join("")}</ul>`:""}${(()=>{const g=G.filter(x=>x.problem===id).sort((a,b)=>(b.claim-a.claim)||(b.score-a.score)).slice(0,8);return g.length?`<h4>Latest chatter (unverified)</h4><div class="feed">${g.map(sigRow).join("")}</div>`:""})()}<h4>Papers and milestones</h4>${ps.length?`<ul class="tl">${ps.map(a=>{const u=url(a.url);return`<li class="k-${esc(a.kind)}">${u?`<a href="${u}" target="_blank" rel="noopener">${esc(a.title)}</a>`:esc(a.title)}<small>${esc(a.authors)}${a.venue?" · "+esc(a.venue):""} · ${esc(fmtD(a.date))}</small><small>${esc(KL[a.kind]||"")}${a.note?" · "+esc(a.note):""}</small></li>`}).join("")}</ul>`:`<p>No papers yet.</p>`}<p style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="share" id="d-share">Copy link to this problem</button><a href="#submit" id="d-sub">Submit a paper on this problem</a></p>`;
+  $("d-b").innerHTML=`<h4>What it is</h4><p>${esc(p.plain)}</p><div class="res"><h4>Technical framing</h4><p>${esc(p.tech)}</p>${p.benchmark?`<h4>How progress is measured</h4><p>${esc(p.benchmark)}</p>`:""}</div><h4>Why it matters</h4><p>${esc(p.why)}</p><h4>Where it stands</h4><p>${esc(p.state)}</p>${(p.evidence?.checks||[]).length?`<h4>Verification checks</h4><ul class="chk">${p.evidence.checks.map(c=>{const u=url(c.url);return`<li class="${esc(c.status)}">${u?`<a href="${u}" target="_blank" rel="noopener">${esc(c.label)}</a>`:esc(c.label)}</li>`}).join("")}</ul>`:""}${(()=>{const g=G.filter(x=>x.problem===id).sort((a,b)=>(b.claim-a.claim)||(b.score-a.score)).slice(0,8);return g.length?`<h4>Latest chatter (unverified)</h4><div class="feed">${g.map(sigRow).join("")}</div>`:""})()}<h4>Papers and milestones</h4>${ps.length?`<ul class="tl">${ps.map(a=>{const u=url(a.url);return`<li class="k-${esc(a.kind)}">${u?`<a href="${u}" target="_blank" rel="noopener">${esc(a.title)}</a>`:esc(a.title)}<small>${esc(a.authors)}${a.venue?" · "+esc(a.venue):""} · ${esc(fmtD(a.date))}</small><small>${esc(KL[a.kind]||"")}${a.note?" · "+esc(a.note):""}</small></li>`}).join("")}</ul>`:`<p>No papers yet.</p>`}<p style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="share" id="d-share">Copy link to this problem</button><a href="#submit" id="d-sub">Submit a paper on this problem</a></p>`;
   $("d-share").onclick=async()=>{const l=location.origin+location.pathname+"#p-"+id;try{await navigator.clipboard.writeText(l);toast("Link copied")}catch(e){toast(l)}};
   $("d-sub").onclick=()=>{$("dlg").close();$("f-prob").value=id};
   if(!$("dlg").open)$("dlg").showModal();
