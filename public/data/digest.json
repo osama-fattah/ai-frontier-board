@@ -57,19 +57,14 @@
  "papers_added": 17,
  "papers_by_problem": [
   {
-   "problem": "Settling open research conjectures (Erdős problems and beyond)",
-   "id": "erdos-problems",
-   "count": 3
-  },
-  {
    "problem": "Restoring speech to people who can't speak",
    "id": "speech-neuroprosthesis",
    "count": 3
   },
   {
-   "problem": "AI that fixes real software issues on its own",
-   "id": "software-engineering",
-   "count": 2
+   "problem": "Settling open research conjectures (Erdős problems and beyond)",
+   "id": "erdos-problems",
+   "count": 3
   },
   {
    "problem": "Mapping every connection in a brain",
@@ -77,13 +72,18 @@
    "count": 2
   },
   {
-   "problem": "Birch and Swinnerton-Dyer conjecture",
-   "id": "bsd",
+   "problem": "AI that fixes real software issues on its own",
+   "id": "software-engineering",
+   "count": 2
+  },
+  {
+   "problem": "General-purpose household robots",
+   "id": "home-robots",
    "count": 1
   },
   {
-   "problem": "Driverless cars safer than human drivers",
-   "id": "self-driving",
+   "problem": "Translation for every language, including rare ones",
+   "id": "low-resource-translation",
    "count": 1
   }
  ],
