@@ -642,5 +642,47 @@
   "title": "A high-performance speech neuroprosthesis",
   "url": "https://www.nature.com/articles/s41586-023-06377-x",
   "venue": "Nature"
+ },
+ {
+  "id": "alpoge-rh",
+  "problem": "riemann",
+  "title": "Remark: a proof of the Riemann hypothesis (with Lean formalisation)",
+  "authors": "Alpöge, with Claude",
+  "group": "Anthropic",
+  "venue": "Note + Lean archive",
+  "date": "2026-11-20",
+  "url": "https://alpo.ge/remark.pdf",
+  "kind": "solved",
+  "note": "Certified by the Lean and Mathlib communities on 21 Nov 2026; Clay prize not awarded",
+  "added": "2026-12-15",
+  "source": "curated"
+ },
+ {
+  "id": "rh-dashboard",
+  "problem": "riemann",
+  "title": "The announced proof of the Riemann hypothesis: map, guide and verification dashboard",
+  "authors": "riemann-rev contributors",
+  "group": "",
+  "venue": "GitHub",
+  "date": "2026-11-26",
+  "url": "https://github.com/nasqret/riemann-rev",
+  "kind": "step",
+  "note": "Independent reading aid",
+  "added": "2026-12-15",
+  "source": "curated"
+ },
+ {
+  "id": "rh-explained",
+  "problem": "riemann",
+  "title": "The Alpöge–Claude proof of the Riemann hypothesis",
+  "authors": "See arXiv listing",
+  "group": "",
+  "venue": "arXiv",
+  "date": "2026-12",
+  "url": "https://arxiv.org/abs/2612.09198",
+  "kind": "step",
+  "note": "Human-readable exposition",
+  "added": "2026-12-15",
+  "source": "curated"
  }
 ]

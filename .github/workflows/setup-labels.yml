@@ -15,4 +15,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh label create submission --color 8f7aa8 --description "Paper submitted through the site" --force
+          gh label create status-review --color ffffff --description "Daily verification found evidence that may change a status" --force
           gh label create accepted --color ff8fa3 --description "Reviewed: adds the paper to the board" --force

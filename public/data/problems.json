@@ -12,7 +12,24 @@
   "tech": "Single-chain structure prediction from amino-acid sequence. AlphaFold2 reached a median backbone accuracy near experimental error at CASP14, and its database now covers essentially all catalogued proteins.",
   "title": "Predicting a protein's 3D shape from its sequence",
   "updated": "2026-12-15",
-  "why": "Faster drug design, enzyme engineering and understanding of disease mutations. It earned the 2024 Nobel Prize in Chemistry."
+  "why": "Faster drug design, enzyme engineering and understanding of disease mutations. It earned the 2024 Nobel Prize in Chemistry.",
+  "evidence": {
+   "level": 4,
+   "checks": [
+    {
+     "label": "Peer-reviewed (Nature 2021)",
+     "status": "done"
+    },
+    {
+     "label": "Independent blind benchmark (CASP14)",
+     "status": "done"
+    },
+    {
+     "label": "Field recognition (2024 Nobel Prize)",
+     "status": "done"
+    }
+   ]
+  }
  },
  {
   "id": "protein-design",
@@ -27,7 +44,11 @@
   "tech": "Generative design of backbones and sequences (diffusion models, inverse folding) for binders, enzymes and assemblies, validated by wet-lab success rates.",
   "title": "Designing new proteins that do a chosen job",
   "updated": "2026-12-15",
-  "why": "Custom medicines, vaccines, enzymes that break down plastics, and new materials."
+  "why": "Custom medicines, vaccines, enzymes that break down plastics, and new materials.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "biomolecular-complexes",
@@ -42,7 +63,11 @@
   "tech": "Joint structure prediction of protein–protein, protein–nucleic-acid and protein–ligand complexes; accuracy on antibody–antigen and novel ligand poses remains uneven.",
   "title": "Predicting how proteins, DNA and drugs fit together",
   "updated": "2026-12-15",
-  "why": "Speeds up drug discovery and explains how cells signal."
+  "why": "Speeds up drug discovery and explains how cells signal.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "virtual-cell",
@@ -57,7 +82,11 @@
   "tech": "Foundation models over single-cell multi-omics that predict transcriptional and phenotypic responses to unseen genetic or chemical perturbations.",
   "title": "A virtual cell that predicts how cells respond",
   "updated": "2026-12-15",
-  "why": "Could replace much trial-and-error lab work in biology and drug discovery."
+  "why": "Could replace much trial-and-error lab work in biology and drug discovery.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "new-antibiotics",
@@ -72,7 +101,11 @@
   "tech": "Graph neural network screening and generative design of antibacterial compounds, including structural classes with new mechanisms.",
   "title": "Finding new antibiotics against resistant bacteria",
   "updated": "2026-12-15",
-  "why": "Drug-resistant infections kill over a million people a year, and few new antibiotic classes have reached patients in decades."
+  "why": "Drug-resistant infections kill over a million people a year, and few new antibiotic classes have reached patients in decades.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "ai-drug-approval",
@@ -87,7 +120,11 @@
   "tech": "End-to-end AI target identification plus generative chemistry, judged by Phase III efficacy and regulatory approval.",
   "title": "An AI-discovered drug approved for patients",
   "updated": "2026-12-15",
-  "why": "Would show AI can cut the roughly 10-year, multi-billion-dollar cost of a new medicine."
+  "why": "Would show AI can cut the roughly 10-year, multi-billion-dollar cost of a new medicine.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "variant-effects",
@@ -102,7 +139,11 @@
   "tech": "Proteome-wide pathogenicity prediction for missense variants; extending to non-coding, structural and multi-variant effects.",
   "title": "Telling which genetic mutations cause disease",
   "updated": "2026-12-15",
-  "why": "Faster rare-disease diagnosis and better genetic counselling."
+  "why": "Faster rare-disease diagnosis and better genetic counselling.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "screening-imaging",
@@ -117,7 +158,11 @@
   "tech": "Deep learning classifiers and detectors for screening imaging, validated in prospective and randomised trials.",
   "title": "Spotting disease in medical scans as well as specialists",
   "updated": "2026-12-15",
-  "why": "Earlier diagnosis and relief for overstretched radiology services."
+  "why": "Earlier diagnosis and relief for overstretched radiology services.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "olympiad-math",
@@ -132,7 +177,20 @@
   "tech": "Natural-language proof generation for IMO problems under contest conditions, graded by IMO coordinators or medallists.",
   "title": "Solving olympiad maths at the level of the best students",
   "updated": "2026-12-15",
-  "why": "A long-standing marker of reasoning ability; the methods now feed into research mathematics."
+  "why": "A long-standing marker of reasoning ability; the methods now feed into research mathematics.",
+  "evidence": {
+   "level": 4,
+   "checks": [
+    {
+     "label": "Graded by IMO coordinators (2025)",
+     "status": "done"
+    },
+    {
+     "label": "Repeated by several labs (2026)",
+     "status": "done"
+    }
+   ]
+  }
  },
  {
   "id": "erdos-problems",
@@ -147,7 +205,11 @@
   "tech": "LLM-driven proof search, literature retrieval and program search (e.g. evolutionary code search) applied to open combinatorics and number theory problems, with human verification.",
   "title": "Settling open research conjectures (Erdős problems and beyond)",
   "updated": "2026-12-15",
-  "why": "Shows AI can produce new mathematics, not only solve known exercises."
+  "why": "Shows AI can produce new mathematics, not only solve known exercises.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "navier-stokes",
@@ -157,27 +219,84 @@
   "order": 11,
   "plain": "These equations describe how water and air move. A $1 million Millennium Prize asks whether a smooth flow can ever 'blow up' to infinite speed. An AI-produced proof says it can; mathematicians are still checking it.",
   "short": "Navier–Stokes",
-  "state": "OpenAI published a proof with a Lean formalisation in September 2026. The Clay Institute has not recognised it as solved.",
+  "state": "OpenAI published a proof with a Lean formalisation on 8 September 2026 showing finite-time blow-up for the forced equations (Clay statements C and D). Independent scrutiny of whether the formal statement matches the problem, and a dispute over credit with the human researchers whose method it followed, are ongoing. The Clay Institute has not recognised it.",
   "status": "claimed",
   "tech": "Finite-time singularity formation for 3D incompressible Navier–Stokes from smooth initial data (Clay statement C), approached via computer-assisted and AI-guided search for unstable self-similar blow-up.",
   "title": "Navier–Stokes existence and smoothness",
   "updated": "2026-12-15",
-  "why": "One of the seven Millennium Prize Problems; central to turbulence and fluid physics."
+  "why": "One of the seven Millennium Prize Problems; central to turbulence and fluid physics.",
+  "evidence": {
+   "level": 2,
+   "checks": [
+    {
+     "label": "Identifiable author released the claim",
+     "status": "done",
+     "url": "https://openai.com/index/navier-stokes-solution/"
+    },
+    {
+     "label": "Lean formalisation published",
+     "status": "done",
+     "url": "https://openai.com/index/navier-stokes-solution/"
+    },
+    {
+     "label": "Independent certification that the formal statement matches Clay's problem",
+     "status": "pending"
+    },
+    {
+     "label": "Peer review or Clay Institute recognition",
+     "status": "pending"
+    },
+    {
+     "label": "Credit and provenance questions resolved",
+     "status": "pending",
+     "url": "https://rits.shanghai.nyu.edu/ai/openai-navier-stokes-proof-credit-dispute/"
+    }
+   ]
+  }
  },
  {
   "id": "riemann",
   "benchmark": "Accepted proof; recognition by the Clay Mathematics Institute.",
   "domain": "Mathematics",
-  "horizon": "Unknown",
+  "horizon": "Done (Nov 2026)",
   "order": 12,
-  "plain": "A 160-year-old question about where the zeros of one special function lie, which controls how prime numbers are spread out. No AI or human has cracked it.",
+  "plain": "A 167-year-old question about where the zeros of one special function lie, which controls how prime numbers are spread out. In November 2026 a mathematician working with an AI released a computer-checked proof, which independent checkers have accepted.",
   "short": "Riemann",
-  "state": "Open. Included as a reference point for what AI has not yet touched.",
-  "status": "open",
+  "state": "Solved by formal verification. Levent Alpöge (Anthropic), working with Claude, released a Lean proof on 20 November 2026 covering RH and GRH for Dirichlet L-functions. The Lean and Mathlib communities certified the statement and proof the next day. The Clay Institute called it historic on 4 December but has not awarded the prize, and no human-readable account has been peer-reviewed yet.",
+  "status": "solved",
   "tech": "All non-trivial zeros of the Riemann zeta function have real part 1/2.",
   "title": "The Riemann hypothesis",
   "updated": "2026-12-15",
-  "why": "Hundreds of results in number theory assume it is true."
+  "why": "Hundreds of results in number theory assumed it was true; a proof makes them unconditional.",
+  "evidence": {
+   "level": 3,
+   "checks": [
+    {
+     "label": "Identifiable author released the claim",
+     "status": "done",
+     "url": "https://alpo.ge/remark.pdf"
+    },
+    {
+     "label": "Formal statement matches the accepted Riemann hypothesis (Mathlib)",
+     "status": "done",
+     "url": "https://github.com/nasqret/riemann-rev"
+    },
+    {
+     "label": "Formal proof compiles and passes independent proof checkers",
+     "status": "done",
+     "url": "https://spectrum.ieee.org/riemann-ai-proof"
+    },
+    {
+     "label": "Human-readable account peer-reviewed in a journal",
+     "status": "pending"
+    },
+    {
+     "label": "Clay Mathematics Institute prize decision",
+     "status": "pending",
+     "url": "https://letsdatascience.com/news/clay-mathematics-institute-calls-anthropic-researchers-riema-9a97962c"
+    }
+   ]
+  }
  },
  {
   "id": "autoformalization",
@@ -192,7 +311,11 @@
   "tech": "Autoformalisation of informal statements and proofs into Lean or Isabelle, plus automated proving at research level.",
   "title": "Machine-checked proofs for all of maths",
   "updated": "2026-12-15",
-  "why": "Makes AI-generated maths trustworthy and lets reviewers verify huge proofs."
+  "why": "Makes AI-generated maths trustworthy and lets reviewers verify huge proofs.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "weather-forecast",
@@ -207,7 +330,24 @@
   "tech": "Data-driven global medium-range forecasting (graph and transformer models, diffusion ensembles) trained on ERA5 reanalysis.",
   "title": "Global weather forecasts better than physics models",
   "updated": "2026-12-15",
-  "why": "Better storm, heatwave and cyclone warnings, cheaply enough for every country."
+  "why": "Better storm, heatwave and cyclone warnings, cheaply enough for every country.",
+  "evidence": {
+   "level": 4,
+   "checks": [
+    {
+     "label": "Peer-reviewed (Science 2023, Nature 2024)",
+     "status": "done"
+    },
+    {
+     "label": "Independent benchmark (WeatherBench 2)",
+     "status": "done"
+    },
+    {
+     "label": "Adopted by operational forecasting centres",
+     "status": "done"
+    }
+   ]
+  }
  },
  {
   "id": "climate-km",
@@ -222,7 +362,11 @@
   "tech": "Hybrid neural general circulation models and emulators that stay stable over decades and capture extremes at km scale.",
   "title": "Accurate long-term climate projections at local scale",
   "updated": "2026-12-15",
-  "why": "Planning for floods, crops and infrastructure under climate change."
+  "why": "Planning for floods, crops and infrastructure under climate change.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "flood-forecast",
@@ -237,7 +381,11 @@
   "tech": "LSTM-based hydrological models trained globally to forecast streamflow in ungauged basins.",
   "title": "Flood warnings for rivers with no gauges",
   "updated": "2026-12-15",
-  "why": "Floods affect more people than any other natural disaster, especially in low-income regions."
+  "why": "Floods affect more people than any other natural disaster, especially in low-income regions.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "fusion-control",
@@ -252,7 +400,11 @@
   "tech": "Deep reinforcement learning for tokamak magnetic control and real-time disruption and tearing-mode avoidance.",
   "title": "Controlling plasma in a fusion reactor",
   "updated": "2026-12-15",
-  "why": "A key step toward practical fusion energy."
+  "why": "A key step toward practical fusion energy.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "materials-discovery",
@@ -267,7 +419,11 @@
   "tech": "Graph network stability prediction at scale, generative crystal design and autonomous synthesis labs.",
   "title": "Discovering useful new materials",
   "updated": "2026-12-15",
-  "why": "Clean energy, electronics and carbon capture all hinge on materials."
+  "why": "Clean energy, electronics and carbon capture all hinge on materials.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "rt-superconductor",
@@ -282,7 +438,11 @@
   "tech": "Ambient-pressure superconductivity above about 290 K, with AI-guided search over compositions and structures.",
   "title": "A room-temperature superconductor",
   "updated": "2026-12-15",
-  "why": "Lossless power transmission, cheaper MRI and maglev, better computing."
+  "why": "Lossless power transmission, cheaper MRI and maglev, better computing.",
+  "evidence": {
+   "level": 0,
+   "checks": []
+  }
  },
  {
   "id": "software-engineering",
@@ -297,7 +457,11 @@
   "tech": "Autonomous coding agents evaluated on repository-level issue resolution and long-horizon software tasks.",
   "title": "AI that fixes real software issues on its own",
   "updated": "2026-12-15",
-  "why": "Software underpins every other field on this board."
+  "why": "Software underpins every other field on this board.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "competitive-programming",
@@ -312,7 +476,20 @@
   "tech": "Reasoning models with test-time search on IOI and ICPC problems under contest rules.",
   "title": "Winning elite programming contests",
   "updated": "2026-12-15",
-  "why": "A clean test of algorithmic reasoning."
+  "why": "A clean test of algorithmic reasoning.",
+  "evidence": {
+   "level": 3,
+   "checks": [
+    {
+     "label": "Contest-rule evaluation (IOI/ICPC)",
+     "status": "done"
+    },
+    {
+     "label": "Peer review of methods",
+     "status": "pending"
+    }
+   ]
+  }
  },
  {
   "id": "ai-scientist",
@@ -327,7 +504,11 @@
   "tech": "Agentic systems for hypothesis generation, experiment execution and manuscript writing, judged by peer review and reproduction.",
   "title": "AI that runs a research project end to end",
   "updated": "2026-12-15",
-  "why": "Would speed up every field on this board."
+  "why": "Would speed up every field on this board.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "home-robots",
@@ -342,7 +523,11 @@
   "tech": "Vision-language-action models and cross-embodiment policies that generalise to new objects, homes and tasks.",
   "title": "General-purpose household robots",
   "updated": "2026-12-15",
-  "why": "Elder care, disability support and everyday labour."
+  "why": "Elder care, disability support and everyday labour.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "self-driving",
@@ -357,7 +542,11 @@
   "tech": "Level-4 autonomous driving validated by crash rates per million miles against human benchmarks.",
   "title": "Driverless cars safer than human drivers",
   "updated": "2026-12-15",
-  "why": "Over a million people die on roads each year."
+  "why": "Over a million people die on roads each year.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "low-resource-translation",
@@ -372,7 +561,11 @@
   "tech": "Massively multilingual translation and speech models for low-resource languages, with evaluation sets for each language.",
   "title": "Translation for every language, including rare ones",
   "updated": "2026-12-15",
-  "why": "Access to health information, education and government services in people's own languages."
+  "why": "Access to health information, education and government services in people's own languages.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "ancient-texts",
@@ -387,7 +580,11 @@
   "tech": "Sequence models for restoration, dating and attribution of inscriptions; virtual unwrapping with ink detection from CT scans.",
   "title": "Reading damaged and undeciphered ancient texts",
   "updated": "2026-12-15",
-  "why": "Recovers lost history, literature and philosophy."
+  "why": "Recovers lost history, literature and philosophy.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "animal-communication",
@@ -402,7 +599,11 @@
   "tech": "Unsupervised analysis of large bioacoustic datasets to find combinatorial structure, linked to behavioural context.",
   "title": "Understanding animal communication",
   "updated": "2026-12-15",
-  "why": "Conservation and a deeper understanding of minds other than ours."
+  "why": "Conservation and a deeper understanding of minds other than ours.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "speech-neuroprosthesis",
@@ -417,7 +618,11 @@
   "tech": "Intracortical and ECoG speech decoding with neural networks and language models; accuracy, speed and long-term stability.",
   "title": "Restoring speech to people who can't speak",
   "updated": "2026-12-15",
-  "why": "Gives people back the ability to talk with family and carers."
+  "why": "Gives people back the ability to talk with family and carers.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "connectome",
@@ -432,7 +637,11 @@
   "tech": "AI segmentation of electron-microscopy volumes plus crowd proofreading to reconstruct synapse-level wiring.",
   "title": "Mapping every connection in a brain",
   "updated": "2026-12-15",
-  "why": "A foundation for understanding how brains compute and what goes wrong in disease."
+  "why": "A foundation for understanding how brains compute and what goes wrong in disease.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
  },
  {
   "id": "chip-design",
@@ -447,6 +656,86 @@
   "tech": "Reinforcement learning and generative methods for floorplanning, placement and RTL generation.",
   "title": "Designing computer chips automatically",
   "updated": "2026-12-15",
-  "why": "Faster, cheaper chips, including the ones that run AI."
+  "why": "Faster, cheaper chips, including the ones that run AI.",
+  "evidence": {
+   "level": 3,
+   "checks": []
+  }
+ },
+ {
+  "id": "hodge",
+  "order": 31,
+  "title": "Hodge conjecture",
+  "short": "Hodge",
+  "domain": "Mathematics",
+  "status": "open",
+  "horizon": "Unknown",
+  "updated": "2026-12-15",
+  "plain": "A $1 million Millennium Prize question about which shapes inside complicated geometric spaces can be built from simple algebraic pieces. AI has reportedly handled special cases only.",
+  "tech": "Every rational Hodge class on a projective non-singular complex variety is a rational combination of classes of algebraic cycles.",
+  "why": "Connects topology, geometry and algebra; a Millennium Prize Problem.",
+  "state": "Open. AI-produced results reported in 2026 cover restricted cases only; the Clay Institute lists it as unsolved.",
+  "benchmark": "Accepted proof; recognition by the Clay Mathematics Institute.",
+  "evidence": {
+   "level": 0,
+   "checks": []
+  }
+ },
+ {
+  "id": "bsd",
+  "order": 32,
+  "title": "Birch and Swinnerton-Dyer conjecture",
+  "short": "BSD",
+  "domain": "Mathematics",
+  "status": "open",
+  "horizon": "Unknown",
+  "updated": "2026-12-15",
+  "plain": "A $1 million Millennium Prize question about counting the rational points on elliptic curves, the shapes behind modern cryptography. AI has reportedly proved special cases.",
+  "tech": "The rank of the Mordell–Weil group of an elliptic curve over Q equals the order of vanishing of its L-function at s = 1.",
+  "why": "Central to number theory and cryptography; a Millennium Prize Problem.",
+  "state": "Open. Restricted cases reported in 2026; no complete resolution is recognised.",
+  "benchmark": "Accepted proof; recognition by the Clay Mathematics Institute.",
+  "evidence": {
+   "level": 0,
+   "checks": []
+  }
+ },
+ {
+  "id": "p-vs-np",
+  "order": 33,
+  "title": "P versus NP",
+  "short": "P vs NP",
+  "domain": "Mathematics",
+  "status": "open",
+  "horizon": "Unknown",
+  "updated": "2026-12-15",
+  "plain": "If a solution to a puzzle is easy to check, is it always easy to find? This $1 million question underpins computer security and optimisation.",
+  "tech": "Whether every language decidable in nondeterministic polynomial time is decidable in deterministic polynomial time.",
+  "why": "Would reshape cryptography, optimisation and the limits of computing.",
+  "state": "Open. Related 2026 AI claims (such as on the Exponential Time Hypothesis) leave P vs NP unresolved.",
+  "benchmark": "Accepted proof; recognition by the Clay Mathematics Institute.",
+  "evidence": {
+   "level": 0,
+   "checks": []
+  }
+ },
+ {
+  "id": "yang-mills",
+  "order": 34,
+  "title": "Yang–Mills existence and mass gap",
+  "short": "Yang–Mills",
+  "domain": "Mathematics",
+  "status": "open",
+  "horizon": "Unknown",
+  "updated": "2026-12-15",
+  "plain": "A $1 million question asking for a rigorous mathematical footing for the theory of the strong nuclear force, and why its particles have mass.",
+  "tech": "Prove that quantum Yang–Mills theory exists on R^4 for any compact simple gauge group and has a mass gap Δ > 0.",
+  "why": "Would put the standard model of particle physics on solid mathematical ground.",
+  "state": "Open. No credible AI claim reported.",
+  "benchmark": "Accepted proof; recognition by the Clay Mathematics Institute.",
+  "evidence": {
+   "level": 0,
+   "checks": []
+  }
  }
 ]

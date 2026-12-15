@@ -1,0 +1,43 @@
+name: Daily verification
+on:
+  schedule:
+    - cron: "53 5 * * *"   # every day, 11:23 IST
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: "How many days back to search"
+        default: "3"
+  push:
+    branches: [main]
+    paths: ["scripts/verify.py", "scripts/watch.json", ".github/workflows/verify.yml"]
+permissions:
+  contents: write
+  issues: write
+concurrency: board-data
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect and check evidence
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOOKBACK_DAYS: ${{ github.event.inputs.lookback_days || '3' }}
+          # Optional extras: add these as repository secrets to switch them on.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+        run: python scripts/verify.py
+      - run: python scripts/make_template.py
+      - name: Commit results
+        run: |
+          git config user.name "frontier-board-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data scripts/state.json .github/ISSUE_TEMPLATE
+          git diff --cached --quiet || git commit -m "Daily verification: $(date -u +%F)"
+          git pull --rebase -q && git push

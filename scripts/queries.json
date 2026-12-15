@@ -1,32 +1,138 @@
 {
- "protein-structure": {"q": "abs:\"protein structure prediction\" AND (abs:\"deep learning\" OR abs:\"neural network\")", "must": ["protein", "structure"]},
- "protein-design": {"q": "abs:\"protein design\" AND (abs:diffusion OR abs:generative OR abs:\"deep learning\")", "must": ["protein", "design"]},
- "biomolecular-complexes": {"q": "(abs:\"protein-ligand\" OR abs:\"biomolecular complex\" OR abs:\"protein complex\") AND abs:\"structure prediction\"", "must": ["structure"]},
- "virtual-cell": {"q": "(abs:\"virtual cell\" OR abs:\"perturbation prediction\" OR abs:\"single-cell foundation model\")", "must": ["cell"]},
- "new-antibiotics": {"q": "abs:antibiotic AND (abs:\"machine learning\" OR abs:\"deep learning\" OR abs:generative)", "must": ["antibiotic"]},
- "ai-drug-approval": {"q": "abs:\"AI-discovered\" AND (abs:drug OR abs:clinical)", "must": ["drug"]},
- "variant-effects": {"q": "(abs:\"variant effect prediction\" OR abs:\"pathogenicity prediction\") AND abs:missense", "must": ["variant"]},
- "screening-imaging": {"q": "(abs:mammography OR abs:\"cancer screening\") AND abs:\"deep learning\" AND (abs:prospective OR abs:randomized)", "must": ["screening"]},
- "olympiad-math": {"q": "(abs:\"International Mathematical Olympiad\" OR abs:\"IMO problems\") AND (abs:\"language model\" OR abs:LLM)", "must": ["olympiad"]},
- "erdos-problems": {"q": "(abs:Erdos OR abs:\"open problem\" OR abs:conjecture) AND (abs:\"language model\" OR abs:LLM OR abs:AlphaEvolve)", "must": ["conjecture|erd|open problem"]},
- "navier-stokes": {"q": "abs:\"Navier-Stokes\" AND (abs:singularity OR abs:blowup OR abs:\"blow-up\") AND (abs:neural OR abs:\"computer-assisted\")", "must": ["navier"]},
- "riemann": {"q": "abs:\"Riemann hypothesis\" AND (abs:\"machine learning\" OR abs:\"language model\")", "must": ["riemann"]},
- "autoformalization": {"q": "(abs:autoformalization OR abs:\"automated theorem proving\") AND abs:Lean", "must": ["lean"]},
- "weather-forecast": {"q": "abs:\"weather forecasting\" AND (abs:\"machine learning\" OR abs:\"deep learning\") AND abs:global", "must": ["forecast"]},
- "climate-km": {"q": "(abs:\"climate model\" OR abs:\"climate emulator\") AND (abs:neural OR abs:\"machine learning\")", "must": ["climate"]},
- "flood-forecast": {"q": "abs:flood AND abs:forecast AND (abs:\"machine learning\" OR abs:\"deep learning\" OR abs:LSTM)", "must": ["flood"]},
- "fusion-control": {"q": "(abs:tokamak OR abs:\"fusion plasma\") AND (abs:\"reinforcement learning\" OR abs:\"machine learning\")", "must": ["plasma|tokamak"]},
- "materials-discovery": {"q": "abs:\"materials discovery\" AND (abs:\"machine learning\" OR abs:generative OR abs:\"autonomous lab\")", "must": ["material"]},
- "rt-superconductor": {"q": "abs:superconductor AND (abs:\"machine learning\" OR abs:\"deep learning\") AND abs:\"critical temperature\"", "must": ["superconduct"]},
- "software-engineering": {"q": "abs:\"SWE-bench\"", "must": ["swe-bench"]},
- "competitive-programming": {"q": "(abs:\"competitive programming\" OR abs:\"International Olympiad in Informatics\" OR abs:ICPC) AND (abs:LLM OR abs:\"language model\")", "must": ["program"]},
- "ai-scientist": {"q": "(abs:\"AI scientist\" OR abs:\"automated scientific discovery\" OR abs:\"autonomous research\") AND abs:agent", "must": ["scien|research"]},
- "home-robots": {"q": "abs:\"vision-language-action\" AND (abs:household OR abs:generalist OR abs:\"real-world\")", "must": ["robot"]},
- "self-driving": {"q": "(abs:\"autonomous driving\" OR abs:\"autonomous vehicle\") AND (abs:\"crash rate\" OR abs:\"safety performance\")", "must": ["driv|vehicle"]},
- "low-resource-translation": {"q": "abs:\"low-resource\" AND abs:\"machine translation\" AND abs:languages", "must": ["translation"]},
- "ancient-texts": {"q": "(abs:\"ancient texts\" OR abs:inscriptions OR abs:papyri OR abs:Herculaneum OR abs:decipherment) AND (abs:neural OR abs:\"deep learning\")", "must": ["ancient|inscription|papyr|herculaneum|deciph"]},
- "animal-communication": {"q": "(abs:\"animal communication\" OR abs:bioacoustic OR abs:\"whale vocalizations\") AND (abs:\"deep learning\" OR abs:\"self-supervised\")", "must": ["animal|whale|bioacoustic|bird"]},
- "speech-neuroprosthesis": {"q": "(abs:\"speech neuroprosthesis\" OR abs:\"brain-computer interface\") AND abs:speech AND abs:decoding", "must": ["speech"]},
- "connectome": {"q": "abs:connectome AND (abs:segmentation OR abs:reconstruction) AND abs:\"electron microscopy\"", "must": ["connectom"]},
- "chip-design": {"q": "(abs:\"chip placement\" OR abs:floorplanning OR abs:\"RTL generation\") AND (abs:\"reinforcement learning\" OR abs:LLM)", "must": ["chip|placement|rtl|floorplan"]}
+ "protein-structure": {
+  "q": "abs:\"protein structure prediction\" AND (abs:\"deep learning\" OR abs:\"neural network\")",
+  "must": "protein|structure"
+ },
+ "protein-design": {
+  "q": "abs:\"protein design\" AND (abs:diffusion OR abs:generative OR abs:\"deep learning\")",
+  "must": "protein|design"
+ },
+ "biomolecular-complexes": {
+  "q": "(abs:\"protein-ligand\" OR abs:\"biomolecular complex\" OR abs:\"protein complex\") AND abs:\"structure prediction\"",
+  "must": "structure"
+ },
+ "virtual-cell": {
+  "q": "(abs:\"virtual cell\" OR abs:\"perturbation prediction\" OR abs:\"single-cell foundation model\")",
+  "must": "cell"
+ },
+ "new-antibiotics": {
+  "q": "abs:antibiotic AND (abs:\"machine learning\" OR abs:\"deep learning\" OR abs:generative)",
+  "must": "antibiotic"
+ },
+ "ai-drug-approval": {
+  "q": "abs:\"AI-discovered\" AND (abs:drug OR abs:clinical)",
+  "must": "drug"
+ },
+ "variant-effects": {
+  "q": "(abs:\"variant effect prediction\" OR abs:\"pathogenicity prediction\") AND abs:missense",
+  "must": "variant"
+ },
+ "screening-imaging": {
+  "q": "(abs:mammography OR abs:\"cancer screening\") AND abs:\"deep learning\" AND (abs:prospective OR abs:randomized)",
+  "must": "screening"
+ },
+ "olympiad-math": {
+  "q": "(abs:\"International Mathematical Olympiad\" OR abs:\"IMO problems\") AND (abs:\"language model\" OR abs:LLM)",
+  "must": "olympiad"
+ },
+ "erdos-problems": {
+  "q": "(abs:Erdos OR abs:\"open problem\" OR abs:conjecture) AND (abs:\"language model\" OR abs:LLM OR abs:AlphaEvolve)",
+  "must": "conjecture|erd|open problem"
+ },
+ "navier-stokes": {
+  "q": "abs:\"Navier-Stokes\" AND (abs:singularity OR abs:blowup OR abs:\"blow-up\" OR abs:regularity)",
+  "must": "navier"
+ },
+ "riemann": {
+  "q": "abs:\"Riemann hypothesis\"",
+  "must": "riemann"
+ },
+ "autoformalization": {
+  "q": "(abs:autoformalization OR abs:\"automated theorem proving\") AND abs:Lean",
+  "must": "lean"
+ },
+ "weather-forecast": {
+  "q": "abs:\"weather forecasting\" AND (abs:\"machine learning\" OR abs:\"deep learning\") AND abs:global",
+  "must": "forecast"
+ },
+ "climate-km": {
+  "q": "(abs:\"climate model\" OR abs:\"climate emulator\") AND (abs:neural OR abs:\"machine learning\")",
+  "must": "climate"
+ },
+ "flood-forecast": {
+  "q": "abs:flood AND abs:forecast AND (abs:\"machine learning\" OR abs:\"deep learning\" OR abs:LSTM)",
+  "must": "flood"
+ },
+ "fusion-control": {
+  "q": "(abs:tokamak OR abs:\"fusion plasma\") AND (abs:\"reinforcement learning\" OR abs:\"machine learning\")",
+  "must": "plasma|tokamak"
+ },
+ "materials-discovery": {
+  "q": "abs:\"materials discovery\" AND (abs:\"machine learning\" OR abs:generative OR abs:\"autonomous lab\")",
+  "must": "material"
+ },
+ "rt-superconductor": {
+  "q": "abs:superconductor AND (abs:\"machine learning\" OR abs:\"deep learning\") AND abs:\"critical temperature\"",
+  "must": "superconduct"
+ },
+ "software-engineering": {
+  "q": "abs:\"SWE-bench\"",
+  "must": "swe-bench"
+ },
+ "competitive-programming": {
+  "q": "(abs:\"competitive programming\" OR abs:\"International Olympiad in Informatics\" OR abs:ICPC) AND (abs:LLM OR abs:\"language model\")",
+  "must": "program"
+ },
+ "ai-scientist": {
+  "q": "(abs:\"AI scientist\" OR abs:\"automated scientific discovery\" OR abs:\"autonomous research\") AND abs:agent",
+  "must": "scien|research"
+ },
+ "home-robots": {
+  "q": "abs:\"vision-language-action\" AND (abs:household OR abs:generalist OR abs:\"real-world\")",
+  "must": "robot"
+ },
+ "self-driving": {
+  "q": "(abs:\"autonomous driving\" OR abs:\"autonomous vehicle\") AND (abs:\"crash rate\" OR abs:\"safety performance\")",
+  "must": "driv|vehicle"
+ },
+ "low-resource-translation": {
+  "q": "abs:\"low-resource\" AND abs:\"machine translation\" AND abs:languages",
+  "must": "translation"
+ },
+ "ancient-texts": {
+  "q": "(abs:\"ancient texts\" OR abs:inscriptions OR abs:papyri OR abs:Herculaneum OR abs:decipherment) AND (abs:neural OR abs:\"deep learning\")",
+  "must": "ancient|inscription|papyr|herculaneum|deciph"
+ },
+ "animal-communication": {
+  "q": "(abs:\"animal communication\" OR abs:bioacoustic OR abs:\"whale vocalizations\") AND (abs:\"deep learning\" OR abs:\"self-supervised\")",
+  "must": "animal|whale|bioacoustic|bird"
+ },
+ "speech-neuroprosthesis": {
+  "q": "(abs:\"speech neuroprosthesis\" OR abs:\"brain-computer interface\") AND abs:speech AND abs:decoding",
+  "must": "speech"
+ },
+ "connectome": {
+  "q": "abs:connectome AND (abs:segmentation OR abs:reconstruction) AND abs:\"electron microscopy\"",
+  "must": "connectom"
+ },
+ "chip-design": {
+  "q": "(abs:\"chip placement\" OR abs:floorplanning OR abs:\"RTL generation\") AND (abs:\"reinforcement learning\" OR abs:LLM)",
+  "must": "chip|placement|rtl|floorplan"
+ },
+ "hodge": {
+  "q": "abs:\"Hodge conjecture\"",
+  "must": "hodge"
+ },
+ "bsd": {
+  "q": "abs:\"Birch and Swinnerton-Dyer\" OR abs:\"Birch-Swinnerton-Dyer\"",
+  "must": "birch|swinnerton"
+ },
+ "p-vs-np": {
+  "q": "abs:\"P versus NP\" OR abs:\"P vs NP\" OR abs:\"P != NP\"",
+  "must": "np"
+ },
+ "yang-mills": {
+  "q": "abs:\"Yang-Mills\" AND abs:\"mass gap\"",
+  "must": "yang"
+ }
 }

@@ -17,6 +17,7 @@ body:
         - "AI that runs a research project end to end"
         - "Accurate long-term climate projections at local scale"
         - "An AI-discovered drug approved for patients"
+        - "Birch and Swinnerton-Dyer conjecture"
         - "Controlling plasma in a fusion reactor"
         - "Designing computer chips automatically"
         - "Designing new proteins that do a chosen job"
@@ -26,9 +27,11 @@ body:
         - "Flood warnings for rivers with no gauges"
         - "General-purpose household robots"
         - "Global weather forecasts better than physics models"
+        - "Hodge conjecture"
         - "Machine-checked proofs for all of maths"
         - "Mapping every connection in a brain"
         - "Navier–Stokes existence and smoothness"
+        - "P versus NP"
         - "Predicting a protein's 3D shape from its sequence"
         - "Predicting how proteins, DNA and drugs fit together"
         - "Reading damaged and undeciphered ancient texts"
@@ -41,6 +44,7 @@ body:
         - "Translation for every language, including rare ones"
         - "Understanding animal communication"
         - "Winning elite programming contests"
+        - "Yang–Mills existence and mass gap"
         - "Suggest a new problem"
     validations:
       required: true
