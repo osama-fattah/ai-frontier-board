@@ -1412,5 +1412,61 @@
   "note": "Found by the daily verification run; not yet reviewed",
   "added": "2026-12-19",
   "source": "auto"
+ },
+ {
+  "id": "auto-bd63353816",
+  "problem": "erdos-problems",
+  "title": "Extending the Computational Exclusion Range for Erdős Problem #647 to 1.26 × 10²²",
+  "authors": "Tomimizu",
+  "group": "",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-20",
+  "url": "https://doi.org/10.5281/zenodo.25420356",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-20",
+  "source": "auto"
+ },
+ {
+  "id": "auto-3b51847a16",
+  "problem": "erdos-problems",
+  "title": "Ra-fangtang/math: Sharp Power-of-Two Cycle Bounds for the Erdős–Gyárfás Conjecture at Treewidth at Most Four (Paper, Lean 4 Formalization, and Verification Suite)",
+  "authors": "Ra方糖",
+  "group": "",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-19",
+  "url": "https://doi.org/10.5281/zenodo.25418996",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-20",
+  "source": "auto"
+ },
+ {
+  "id": "auto-91c48f815c",
+  "problem": "erdos-problems",
+  "title": "erdos64-three-layer: Unconditional Lean 4.33.1 Formalization of a 6/23 Circumference Bound for Claw-Free Cubic Graphs Avoiding 2^k-Cycles (Erdős Problem #64)",
+  "authors": "周永卓",
+  "group": "",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-19",
+  "url": "https://doi.org/10.5281/zenodo.25409549",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-20",
+  "source": "auto"
+ },
+ {
+  "id": "auto-a05e529a72",
+  "problem": "autoformalization",
+  "title": "The 3D Navier–Stokes Singularity Problem and the Current State of AI Research / 3次元ナビエ・ストークス方程式の特異点問題とAI研究の現在地",
+  "authors": "Miyazaki",
+  "group": "",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-19",
+  "url": "https://doi.org/10.5281/zenodo.25408620",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-20",
+  "source": "auto"
  }
 ]
