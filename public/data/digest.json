@@ -1,5 +1,5 @@
 {
- "week_ending": "2026-12-15",
+ "week_ending": "2026-12-21",
  "headline": "The Riemann hypothesis: now solved",
  "changes": [
   {
@@ -54,46 +54,86 @@
    "kind": "step"
   }
  ],
- "papers_added": 17,
+ "papers_added": 56,
  "papers_by_problem": [
-  {
-   "problem": "Restoring speech to people who can't speak",
-   "id": "speech-neuroprosthesis",
-   "count": 3
-  },
   {
    "problem": "Settling open research conjectures (Erdős problems and beyond)",
    "id": "erdos-problems",
-   "count": 3
+   "count": 15
   },
   {
    "problem": "AI that fixes real software issues on its own",
    "id": "software-engineering",
-   "count": 2
-  },
-  {
-   "problem": "Mapping every connection in a brain",
-   "id": "connectome",
-   "count": 2
+   "count": 10
   },
   {
    "problem": "Global weather forecasts better than physics models",
    "id": "weather-forecast",
-   "count": 1
+   "count": 5
   },
   {
-   "problem": "Translation for every language, including rare ones",
-   "id": "low-resource-translation",
-   "count": 1
+   "problem": "Mapping every connection in a brain",
+   "id": "connectome",
+   "count": 4
+  },
+  {
+   "problem": "Machine-checked proofs for all of maths",
+   "id": "autoformalization",
+   "count": 3
+  },
+  {
+   "problem": "General-purpose household robots",
+   "id": "home-robots",
+   "count": 3
   }
  ],
  "being_checked": [
+  {
+   "problem": "P versus NP",
+   "id": "p-vs-np",
+   "title": "Lead section of 'P versus NP problem' changed",
+   "url": "https://en.wikipedia.org/wiki/P_versus_NP_problem",
+   "source": "Wikipedia",
+   "objection": false
+  },
   {
    "problem": "Machine-checked proofs for all of maths",
    "id": "autoformalization",
    "title": "Lead section of 'Lean (proof assistant)' changed",
    "url": "https://en.wikipedia.org/wiki/Lean_%28proof_assistant%29",
    "source": "Wikipedia",
+   "objection": false
+  },
+  {
+   "problem": "Settling open research conjectures (Erdős problems and beyond)",
+   "id": "erdos-problems",
+   "title": "Lean 4 proof of the Erdős–Gyárfás conjecture for cubic planar graphs",
+   "url": "https://doi.org/10.5281/zenodo.25327728",
+   "source": "Zenodo (CERN European Organization for Nuclear Research)",
+   "objection": false
+  },
+  {
+   "problem": "Birch and Swinnerton-Dyer conjecture",
+   "id": "bsd",
+   "title": "OpenAI Claims Proof of Birch and Swinnerton-Dyer Rank Conjecture - The Defiant",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUTczREpMaW0zUEFYQ0FDQm5YMmFrQUZLWHM2aUdkV2hPVnBuS1BreWptaDdodjJrbHBaY1NEYmZvazNwVmF6MDBZM2lHdEFPWl9pZVpkT193bUlTRkxDYW5XRHBHaG8tZmJOQURYT1RnYlJKVGRZSEc0WS1aM3J0MHJHYm1NcmVFdVJBVDdUbTN3TVQ1aER2V0NKMURManM?oc=5",
+   "source": "The Defiant",
+   "objection": false
+  },
+  {
+   "problem": "Birch and Swinnerton-Dyer conjecture",
+   "id": "bsd",
+   "title": "OpenAI Claims Proof of Birch and Swinnerton-Dyer Conjecture, but Shows No Method to Break Bitcoin's Cryptography - PrimeXBT",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOekJwRDM1cUhiT3FoVGltMlpCRVpmZ01UbHpqWlFGVXdmXzZvc0o4WTBDdmE3bkVCZjhzckt5YXdvTnNMMDY2U2hKNWkweVFxbEthQy1aNHdHZV85TEx2eW94RFdIdFBMZWswa01MU2U5bHVkNHdzekhYY0JxOFF6MlphWVFGb25DdWxjLXVncmNZSlZlTmcyWno4TW1TbVpvTW82aUVxZmtwdw?oc=5",
+   "source": "PrimeXBT",
+   "objection": false
+  },
+  {
+   "problem": "Birch and Swinnerton-Dyer conjecture",
+   "id": "bsd",
+   "title": "OpenAI posts claimed proof of Birch and Swinnerton-Dyer rank conjecture - Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBXV1Nqd3hDaklPcTFmR1RVTGp5ZzVzYlc3Z0J4VU9QalJUUzNtU3REQVBmTFFuUTNMcTVqMEY2LVBqRjZ0Q1l2OWV0QnhvMzFtdi1wX2xzaU9MMnJqdXozakFGMTJPZkZlYmlUY1VIWQ?oc=5",
+   "source": "Crypto Briefing",
    "objection": false
   }
  ]
