@@ -1,7 +1,7 @@
 {
- "lastRun": "2026-12-22",
- "summary": "183 new signals, 23 papers, 0 reviews opened",
- "ranAt": "2026-12-22T13:00:16+00:00",
+ "lastRun": "2026-12-23",
+ "summary": "183 new signals, 17 papers, 0 reviews opened",
+ "ranAt": "2026-12-23T12:43:52+00:00",
  "sources": {
   "arXiv": {
    "ok": 34,
@@ -9,13 +9,13 @@
    "off": false
   },
   "OpenAlex": {
-   "ok": 34,
-   "failed": 0,
+   "ok": 33,
+   "failed": 1,
    "off": false
   },
   "News": {
-   "ok": 30,
-   "failed": 4,
+   "ok": 34,
+   "failed": 0,
    "off": false
   },
   "HackerNews": {
