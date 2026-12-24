@@ -2140,5 +2140,61 @@
   "note": "Found by the daily verification run; not yet reviewed",
   "added": "2026-12-23",
   "source": "auto"
+ },
+ {
+  "id": "auto-719f2341ea",
+  "problem": "protein-design",
+  "title": "Post-hoc detection of AI-generated proteins from sequence alone",
+  "authors": "Ouyang",
+  "group": "",
+  "venue": "arXiv",
+  "date": "2026-12-23",
+  "url": "https://arxiv.org/abs/2612.38435",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-24",
+  "source": "auto"
+ },
+ {
+  "id": "auto-ff21543239",
+  "problem": "software-engineering",
+  "title": "Can Agentic-based Code Generation Convergence serve as a Correctness Signal?",
+  "authors": "Garg et al.",
+  "group": "",
+  "venue": "arXiv",
+  "date": "2026-12-23",
+  "url": "https://arxiv.org/abs/2612.38770",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-24",
+  "source": "auto"
+ },
+ {
+  "id": "auto-36e0a887b4",
+  "problem": "ai-scientist",
+  "title": "QEDCheck: Dual Z3 and Lean 4 Cross-Artifact Verification for Autonomous AI Science",
+  "authors": "Qin",
+  "group": "",
+  "venue": "arXiv",
+  "date": "2026-12-23",
+  "url": "https://arxiv.org/abs/2612.38572",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-24",
+  "source": "auto"
+ },
+ {
+  "id": "auto-3f5d28efc8",
+  "problem": "speech-neuroprosthesis",
+  "title": "Adapting Pretrained ASR Models for Brain-to-Text Decoding",
+  "authors": "Costello et al.",
+  "group": "",
+  "venue": "arXiv",
+  "date": "2026-12-22",
+  "url": "https://arxiv.org/abs/2612.37829",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-24",
+  "source": "auto"
  }
 ]
