@@ -2336,5 +2336,47 @@
   "note": "Found by the daily verification run; not yet reviewed",
   "added": "2026-12-25",
   "source": "auto"
+ },
+ {
+  "id": "auto-9384ce667f",
+  "problem": "erdos-problems",
+  "title": "erdos problem #64 Short cycles near a dominating shortest path",
+  "authors": "Gillespie",
+  "group": "",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-25",
+  "url": "https://doi.org/10.5281/zenodo.25617387",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-26",
+  "source": "auto"
+ },
+ {
+  "id": "auto-cd97aefbe0",
+  "problem": "connectome",
+  "title": "An anatomical substrate for gamma-generating circuitry to access the apical dendrites of layer 5 pyramidal neurons in mouse V1",
+  "authors": "Brandt et al.",
+  "group": "",
+  "venue": "Frontiers in Neuroanatomy",
+  "date": "2026-12-23",
+  "url": "https://doi.org/10.3389/fnana.2026.1822391",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-26",
+  "source": "auto"
+ },
+ {
+  "id": "auto-1169e51bc7",
+  "problem": "bsd",
+  "title": "Formal Verification of Non-Singularity, Mordell-Weil Rational Generator Orbit, and Hasse-Weil Local Frobenius Point Counts for the Birch and Swinnerton-Dyer Conjecture (Lean 4)",
+  "authors": "Markov",
+  "group": "",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-23",
+  "url": "https://doi.org/10.5281/zenodo.25575569",
+  "kind": "step",
+  "note": "Found by the daily verification run; not yet reviewed",
+  "added": "2026-12-26",
+  "source": "auto"
  }
 ]
