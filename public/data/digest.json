@@ -1,138 +1,88 @@
 {
- "week_ending": "2026-12-21",
- "headline": "The Riemann hypothesis: now solved",
- "changes": [
-  {
-   "id": "riemann",
-   "title": "The Riemann hypothesis",
-   "before": "open",
-   "after": "solved"
-  }
- ],
- "new_problems": [
-  {
-   "id": "hodge",
-   "title": "Hodge conjecture",
-   "status": "open"
-  },
-  {
-   "id": "bsd",
-   "title": "Birch and Swinnerton-Dyer conjecture",
-   "status": "open"
-  },
-  {
-   "id": "p-vs-np",
-   "title": "P versus NP",
-   "status": "open"
-  },
-  {
-   "id": "yang-mills",
-   "title": "Yang–Mills existence and mass gap",
-   "status": "open"
-  }
- ],
- "milestones": [
-  {
-   "problem": "The Riemann hypothesis",
-   "id": "riemann",
-   "title": "Remark: a proof of the Riemann hypothesis (with Lean formalisation)",
-   "url": "https://alpo.ge/remark.pdf",
-   "kind": "solved"
-  },
-  {
-   "problem": "The Riemann hypothesis",
-   "id": "riemann",
-   "title": "The announced proof of the Riemann hypothesis: map, guide and verification dashboard",
-   "url": "https://github.com/nasqret/riemann-rev",
-   "kind": "step"
-  },
-  {
-   "problem": "The Riemann hypothesis",
-   "id": "riemann",
-   "title": "The Alpöge–Claude proof of the Riemann hypothesis",
-   "url": "https://arxiv.org/abs/2612.09198",
-   "kind": "step"
-  }
- ],
- "papers_added": 56,
+ "week_ending": "2026-12-28",
+ "headline": "0 new milestones and 73 new papers",
+ "changes": [],
+ "new_problems": [],
+ "milestones": [],
+ "papers_added": 73,
  "papers_by_problem": [
   {
    "problem": "Settling open research conjectures (Erdős problems and beyond)",
    "id": "erdos-problems",
-   "count": 15
+   "count": 14
+  },
+  {
+   "problem": "Birch and Swinnerton-Dyer conjecture",
+   "id": "bsd",
+   "count": 10
   },
   {
    "problem": "AI that fixes real software issues on its own",
    "id": "software-engineering",
-   "count": 10
+   "count": 9
   },
   {
-   "problem": "Global weather forecasts better than physics models",
-   "id": "weather-forecast",
+   "problem": "AI that runs a research project end to end",
+   "id": "ai-scientist",
+   "count": 6
+  },
+  {
+   "problem": "General-purpose household robots",
+   "id": "home-robots",
    "count": 5
   },
   {
    "problem": "Mapping every connection in a brain",
    "id": "connectome",
    "count": 4
-  },
-  {
-   "problem": "Machine-checked proofs for all of maths",
-   "id": "autoformalization",
-   "count": 3
-  },
-  {
-   "problem": "General-purpose household robots",
-   "id": "home-robots",
-   "count": 3
   }
  ],
  "being_checked": [
   {
-   "problem": "P versus NP",
-   "id": "p-vs-np",
-   "title": "Lead section of 'P versus NP problem' changed",
-   "url": "https://en.wikipedia.org/wiki/P_versus_NP_problem",
-   "source": "Wikipedia",
-   "objection": false
-  },
-  {
-   "problem": "Machine-checked proofs for all of maths",
-   "id": "autoformalization",
-   "title": "Lead section of 'Lean (proof assistant)' changed",
-   "url": "https://en.wikipedia.org/wiki/Lean_%28proof_assistant%29",
-   "source": "Wikipedia",
-   "objection": false
-  },
-  {
-   "problem": "Settling open research conjectures (Erdős problems and beyond)",
-   "id": "erdos-problems",
-   "title": "Lean 4 proof of the Erdős–Gyárfás conjecture for cubic planar graphs",
-   "url": "https://doi.org/10.5281/zenodo.25327728",
+   "problem": "Hodge conjecture",
+   "id": "hodge",
+   "title": "Proof of the Hodge Conjecture|霍奇猜想的证明",
+   "url": "https://doi.org/10.5281/zenodo.25500584",
    "source": "Zenodo (CERN European Organization for Nuclear Research)",
    "objection": false
   },
   {
    "problem": "Birch and Swinnerton-Dyer conjecture",
    "id": "bsd",
-   "title": "OpenAI Claims Proof of Birch and Swinnerton-Dyer Rank Conjecture - The Defiant",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUTczREpMaW0zUEFYQ0FDQm5YMmFrQUZLWHM2aUdkV2hPVnBuS1BreWptaDdodjJrbHBaY1NEYmZvazNwVmF6MDBZM2lHdEFPWl9pZVpkT193bUlTRkxDYW5XRHBHaG8tZmJOQURYT1RnYlJKVGRZSEc0WS1aM3J0MHJHYm1NcmVFdVJBVDdUbTN3TVQ1aER2V0NKMURManM?oc=5",
-   "source": "The Defiant",
+   "title": "Full proof of Birch and Swinnerton-Dyer conjecture date 15 Dec 2026",
+   "url": "https://doi.org/10.6084/m9.figshare.35325451",
+   "source": "Figshare",
+   "objection": false
+  },
+  {
+   "problem": "Machine-checked proofs for all of maths",
+   "id": "autoformalization",
+   "title": "AI Produces Lean Proof of Generalized Riemann Hypothesis - Lensa Hukum",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5WTmkxNTFlN3VfSnVkZUVLdnFNb0hlNTNDd0pSMFRiUk5IQjhINHkxY0pLb3JzaHVzQTl3ZTY1WVJRRnlWVmplSzVHNEk4NkliZVBkcjZsdTJTRUprR3dYNkJOUHA0a3E3TEhTZQ?oc=5",
+   "source": "Lensa Hukum",
    "objection": false
   },
   {
    "problem": "Birch and Swinnerton-Dyer conjecture",
    "id": "bsd",
-   "title": "OpenAI Claims Proof of Birch and Swinnerton-Dyer Conjecture, but Shows No Method to Break Bitcoin's Cryptography - PrimeXBT",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOekJwRDM1cUhiT3FoVGltMlpCRVpmZ01UbHpqWlFGVXdmXzZvc0o4WTBDdmE3bkVCZjhzckt5YXdvTnNMMDY2U2hKNWkweVFxbEthQy1aNHdHZV85TEx2eW94RFdIdFBMZWswa01MU2U5bHVkNHdzekhYY0JxOFF6MlphWVFGb25DdWxjLXVncmNZSlZlTmcyWno4TW1TbVpvTW82aUVxZmtwdw?oc=5",
-   "source": "PrimeXBT",
+   "title": "OpenAI claims proof of full BSD conjecture - CASRAI",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5YT2FZN3hodkRBekc2U09lWWtKaHgyZE8zMk85cVZEUFVxMGdzZzh6X3N0bG1ydFd2dTR2UjJZVWZoZG0wMUNkVktTaDdEWExwTi1yY3JHRUFUSEh5Sm1ZZ25BdlB6UTFvZUd6NkVMQUVmdw?oc=5",
+   "source": "CASRAI",
    "objection": false
   },
   {
    "problem": "Birch and Swinnerton-Dyer conjecture",
    "id": "bsd",
-   "title": "OpenAI posts claimed proof of Birch and Swinnerton-Dyer rank conjecture - Crypto Briefing",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBXV1Nqd3hDaklPcTFmR1RVTGp5ZzVzYlc3Z0J4VU9QalJUUzNtU3REQVBmTFFuUTNMcTVqMEY2LVBqRjZ0Q1l2OWV0QnhvMzFtdi1wX2xzaU9MMnJqdXozakFGMTJPZkZlYmlUY1VIWQ?oc=5",
+   "title": "OpenAI Claims Its AI Proved the Full Birch and Swinnerton-Dyer Conjecture - Arageek",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQenhsN0lDa3hTSENFNXVQQTRqMWdOU0VvTGlMMG91ZUZSOENtdDVkQzJpWUEyWkJLbGNkUmhJNy1ucV9PQXM2bnR4UUl2WnlHYy1acUFPc0ppWm1Obm44U1d5OW9lT29hRTNjRGQ3Q2o0UVhILUZ6bEJ4RXVVRW9fbVpfeEd0V2g5aEFCRWxEWmJvSjdMWmtXUW9vQVp5Y2Z5eHQyS2JVVHA4cWlaTFY1Y3owbGNjTWs?oc=5",
+   "source": "Arageek",
+   "objection": false
+  },
+  {
+   "problem": "Birch and Swinnerton-Dyer conjecture",
+   "id": "bsd",
+   "title": "OpenAI says its AI proved the stronger Birch and Swinnerton-Dyer conjecture, verification pending - Crypto Briefing",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5MeVZTZ2NXT1cwUzhDM2NXQy1qdk9Sa3daZEJoM1h6ekhVS09fWXY1OS1fdzJudENFRkNuQ2FYNTRiWmFxVElHam95ajhya2tKcWxXQTNKeTlCaE9XMHluY3R3MDZNSTE0Ykw0WFVvcURQSHBKMzVUUlpPSDA4Ync?oc=5",
    "source": "Crypto Briefing",
    "objection": false
   }
